@@ -1,0 +1,142 @@
+/* Same brand system as the marketing site: logo navy + royal blue + silver,
+   money green and gold only inside headline fills. Anton blocks, Inter body. */
+:root {
+  color-scheme: light;
+  --navy: #0b2350; --navy2: #12336f; --blue: #3f7fd9; --sky: #8fb9f0; --silver: #c9d2de;
+  --ink: #0f1b33; --muted: #44506a; --paper: #fff; --wash: #eef3fb; --green: #1f7a43; --gold: #f2c14e;
+  --red: #c2410c; --radius: 20px;
+  --display: var(--font-anton), Anton, Impact, 'Arial Narrow Bold', sans-serif;
+  --body: var(--font-inter), Inter, system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--wash); color: var(--ink); font: 16px/1.6 var(--body); overflow-x: clip }
+a { color: inherit }
+img, svg { display: block }
+button { font: inherit; color: inherit }
+p { margin: 0 0 1em }
+h1, h2, h3 { margin: 0 }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+
+/* ---------- Block headlines with liquid and money fills ---------- */
+.big { font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: 1.02; letter-spacing: .01em; text-wrap: balance }
+.h1 { font-size: clamp(44px, 6.4vw, 92px) }
+.h2 { font-size: clamp(32px, 4.2vw, 56px) }
+.h3 { font-size: clamp(24px, 2.4vw, 32px) }
+.w, .f { display: inline-block; white-space: nowrap }
+.liquid .f, .liquid:not(.split) {
+  color: transparent; -webkit-text-stroke: 2px var(--navy);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2363a4ff'/%3E%3Cstop offset='.55' stop-color='%232a6fd6'/%3E%3Cstop offset='1' stop-color='%230b2350'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 133 C75 103 150 103 225 133 S375 163 450 133 S525 103 600 133 V400 H0Z' fill='url(%23g)'/%3E%3Cpath d='M0 140 C75 120 150 150 225 140 S375 118 450 140 S525 160 600 140' fill='none' stroke='%23d8e8ff' stroke-width='6' opacity='.7'/%3E%3C/svg%3E");
+  background-size: 600px 300%; background-repeat: repeat-x; background-position: 0 46%;
+  -webkit-background-clip: text; background-clip: text; filter: drop-shadow(4px 5px 0 rgba(11, 35, 80, .18));
+}
+.dark .liquid .f, .dark .liquid:not(.split) { -webkit-text-stroke-color: var(--sky); filter: drop-shadow(4px 5px 0 rgba(0, 0, 0, .35)) }
+.money .f, .money:not(.split) {
+  color: transparent; -webkit-text-stroke: 2.5px #0c3f21;
+  background-image: linear-gradient(110deg, transparent 35%, rgba(255, 226, 130, .75) 48%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='72' viewBox='0 0 120 72'%3E%3Crect width='120' height='72' fill='%23237a45'/%3E%3Cg transform='rotate(-8 60 36)'%3E%3Crect x='8' y='12' width='104' height='48' rx='4' fill='%2334904f' stroke='%2398d1a6' stroke-width='3'/%3E%3Ccircle cx='60' cy='36' r='15' fill='%23a9dcb4'/%3E%3Ctext x='60' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='22' text-anchor='middle' fill='%231f6b3b'%3E$%3C/text%3E%3Ccircle cx='22' cy='24' r='4' fill='%23d9f2c9'/%3E%3Ccircle cx='98' cy='48' r='4' fill='%23d9f2c9'/%3E%3C/g%3E%3Ccircle cx='112' cy='66' r='9' fill='%23f2c14e' stroke='%23b8860b' stroke-width='2'/%3E%3C/svg%3E");
+  background-size: 300% 100%, 120px 72px; background-position: 120% 0, 0 0;
+  -webkit-background-clip: text; background-clip: text; filter: drop-shadow(4px 5px 0 rgba(15, 77, 41, .22));
+}
+.dark .money .f, .dark .money:not(.split) { -webkit-text-stroke-color: var(--gold); filter: drop-shadow(4px 5px 0 rgba(0, 0, 0, .4)) }
+@media (prefers-reduced-motion: no-preference) {
+  .liquid .f, .liquid:not(.split) { animation: fill 2.6s cubic-bezier(.3, .7, .2, 1) both, roll 5s linear infinite }
+  .money .f, .money:not(.split) { animation: money 7s linear infinite }
+  .split .w { animation: pop .8s cubic-bezier(.2, 1.7, .35, 1) calc(var(--i) * 110ms) both }
+}
+@keyframes pop { from { opacity: 0; transform: translateY(.45em) scale(.55) rotate(-4deg) } to { opacity: 1; transform: none } }
+@keyframes fill { from { background-position-y: 0% } to { background-position-y: 46% } }
+@keyframes roll { to { background-position-x: -600px } }
+@keyframes money { 0% { background-position: 120% 0, 0 0 } 100% { background-position: -20% 0, 120px 288px } }
+
+/* ---------- Buttons ---------- */
+.btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 14px; font: 800 17px/1 var(--body); text-decoration: none; border: 0; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s, opacity .2s }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none }
+.btn-book { background: linear-gradient(180deg, #4a8ae6, #2563c9); color: #fff; box-shadow: 0 6px 0 #173f86, 0 14px 30px rgba(37, 99, 201, .35) }
+.btn-book:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 8px 0 #173f86, 0 18px 34px rgba(37, 99, 201, .45) }
+.btn-book:not(:disabled):active { transform: translateY(4px); box-shadow: 0 2px 0 #173f86 }
+.btn-money { background: linear-gradient(180deg, #2f9a57, #1f7a43); color: #fff; box-shadow: 0 6px 0 #0f4d29, 0 14px 30px rgba(31, 122, 67, .35) }
+.btn-money:not(:disabled):hover { transform: translateY(-2px) }
+.btn-ghost { background: #fff; color: var(--navy); border: 2px solid var(--silver) }
+.dark .btn-ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .4) }
+.btn-sm { min-height: 40px; padding: 0 16px; font-size: 15px; border-radius: 11px }
+.link { background: none; border: 0; padding: 0; color: var(--blue); font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px }
+
+/* ---------- Liquid background: gooey blobs that drift and merge ---------- */
+.goo { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; filter: url(#goo) blur(2px) }
+.goo i { position: absolute; border-radius: 50%; opacity: .9; background: var(--c, #2a6fd6); width: var(--s); height: var(--s); left: var(--x); top: var(--y); transition: background 1.2s ease }
+@media (prefers-reduced-motion: no-preference) {
+  .goo i { animation: drift var(--t, 18s) ease-in-out infinite alternate }
+}
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1) }
+  33% { transform: translate(var(--dx), calc(var(--dy) * -1)) scale(1.15) }
+  66% { transform: translate(calc(var(--dx) * -.6), var(--dy)) scale(.9) }
+  100% { transform: translate(calc(var(--dx) * .4), calc(var(--dy) * .5)) scale(1.05) }
+}
+
+/* ---------- Shell ---------- */
+.dark { background: var(--navy); color: #fff }
+.dark p, .dark .lead { color: #d6e0f0 }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 18px) }
+.lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--muted) }
+.eyebrow { display: inline-block; font-weight: 700; font-size: 14px; color: var(--blue); background: #e3edfc; border: 1px solid #c7daf7; border-radius: 999px; padding: 5px 13px; margin: 0 0 14px }
+.dark .eyebrow { background: rgba(143, 185, 240, .12); border-color: rgba(143, 185, 240, .35); color: var(--sky) }
+.topbar { position: sticky; top: 0; z-index: 20; background: rgba(11, 35, 80, .94); backdrop-filter: blur(10px); color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .08) }
+.topbar .wrap { display: flex; align-items: center; gap: 18px; min-height: 68px }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 22px/1 var(--display); text-transform: uppercase; letter-spacing: .03em }
+.brand svg { width: 34px; height: 39px }
+.topbar nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap }
+.topbar nav a { text-decoration: none; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 15px; color: #d6e0f0 }
+.topbar nav a:hover, .topbar nav a[aria-current='page'] { background: rgba(143, 185, 240, .16); color: #fff }
+.demo-bar { background: var(--gold); color: var(--navy); text-align: center; font-weight: 700; font-size: 14px; padding: 7px 12px }
+main { position: relative; z-index: 1 }
+.page { padding: 36px 0 80px }
+
+/* ---------- Cards and panels ---------- */
+.grid { display: grid; gap: 20px }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)) }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) }
+.panel { background: #fff; border: 1px solid #dbe3ef; border-radius: var(--radius); padding: clamp(18px, 2.4vw, 28px); box-shadow: 0 1px 0 #fff inset, 0 10px 30px rgba(11, 35, 80, .06) }
+.panel h2 { font: 26px/1.05 var(--display); text-transform: uppercase; color: var(--navy); margin-bottom: 14px; letter-spacing: .01em }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px }
+.panel-head h2 { margin: 0 }
+.muted { color: var(--muted) }
+.small { font-size: 14px }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--wash); color: var(--navy); border: 1px solid #d3deee; white-space: nowrap }
+.pill.red { background: #fff1ea; color: var(--red); border-color: #fbd0bb }
+.pill.green { background: #e8f6ec; color: var(--green); border-color: #bfe3ca }
+.pill.gold { background: #fff6dc; color: #8a5a00; border-color: #f3dc9a }
+.empty { padding: 22px; text-align: center; color: var(--muted); border: 2px dashed #d3deee; border-radius: 16px }
+
+/* ---------- Forms ---------- */
+label.field { display: grid; gap: 6px; font-weight: 700; font-size: 14px; color: var(--navy) }
+.input, select.input, textarea.input { width: 100%; font: 16px/1.4 var(--body); padding: 12px 14px; border-radius: 12px; border: 2px solid #d3deee; background: #fff; color: var(--ink); transition: border-color .2s, box-shadow .2s }
+.input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(63, 127, 217, .18) }
+textarea.input { min-height: 110px; resize: vertical }
+.form-row { display: grid; gap: 14px }
+.error { color: var(--red); font-weight: 700; font-size: 14px }
+.ok-msg { color: var(--green); font-weight: 700; font-size: 14px }
+
+/* ---------- Liquid progress tube ---------- */
+.tube { position: relative; height: 18px; border-radius: 999px; background: rgba(255, 255, 255, .14); border: 2px solid rgba(143, 185, 240, .45); overflow: hidden }
+.tube.light { background: #e7eef9; border-color: #cbd8ec }
+.tube > span { position: absolute; inset: 0 auto 0 0; width: var(--p, 0%); transition: width .9s cubic-bezier(.3, 1.3, .4, 1); overflow: hidden; border-radius: inherit;
+  background: linear-gradient(180deg, #63a4ff, #2a6fd6) }
+.tube.money > span { background: linear-gradient(180deg, #48b26b, #1f7a43) }
+.tube > span::after { content: ''; position: absolute; inset: -6px 0 auto 0; height: 14px; width: 200%;
+  background: radial-gradient(circle at 10px 0, transparent 8px, rgba(255, 255, 255, .45) 9px) 0 0 / 20px 14px repeat-x }
+@media (prefers-reduced-motion: no-preference) { .tube > span::after { animation: wave 1.6s linear infinite } }
+@keyframes wave { to { transform: translateX(-20px) } }
+
+@media (max-width: 640px) {
+  .topbar nav a { padding: 7px 10px; font-size: 14px }
+  .brand span { display: none }
+}
+
+/* Shield bars rise and fall like the marketing site's hero */
+@media (prefers-reduced-motion: no-preference) {
+  .bars rect { transform-box: fill-box; transform-origin: 50% 100%; animation: grow 3.2s var(--d) cubic-bezier(.3, 1.4, .4, 1) infinite }
+}
+@keyframes grow { 0% { transform: scaleY(.15) } 35%, 85% { transform: scaleY(1) } 100% { transform: scaleY(.15) } }

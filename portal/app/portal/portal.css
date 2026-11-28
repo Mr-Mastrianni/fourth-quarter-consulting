@@ -1,0 +1,77 @@
+.hero { position: relative; overflow: hidden; padding: 44px 0 40px; background: radial-gradient(1200px 500px at 80% -10%, #1d4fa8 0%, transparent 60%), radial-gradient(800px 400px at -10% 110%, #17563a 0%, transparent 60%), var(--navy) }
+.hero .h1 { font-size: clamp(42px, 6vw, 84px); margin-bottom: 8px }
+.hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 22px }
+.stat { display: grid; gap: 2px; padding: 14px 16px; border-radius: 16px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(143, 185, 240, .22) }
+.stat-n { font: 36px/1 var(--display); color: #fff; letter-spacing: .02em }
+.stat .small { color: #b8c8e2 }
+
+/* Roadmap */
+.road { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(84px, 1fr)); gap: 0; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin }
+.road-step { position: relative; display: grid; justify-items: center; text-align: center; gap: 8px; padding: 0 4px }
+.road-step::before { content: ''; position: absolute; top: 22px; left: -50%; width: 100%; height: 6px; background: rgba(143, 185, 240, .22); z-index: 0 }
+.road-step:first-child::before { display: none }
+.road-step.done::before, .road-step.now::before { background: linear-gradient(90deg, #2f9a57, #48b26b) }
+.node { position: relative; z-index: 1; width: 50px; height: 50px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; border: 3px solid rgba(143, 185, 240, .5); background: #0f2c63 }
+.node-fill { position: absolute; inset: 0; transform: translateY(100%); background: linear-gradient(180deg, #4fbf74, #1f7a43) }
+.done .node { border-color: #6fd08f }
+.done .node-fill { transform: none }
+.now .node { border-color: var(--gold); box-shadow: 0 0 0 6px rgba(242, 193, 78, .18) }
+.now .node-fill { transform: translateY(45%); background: linear-gradient(180deg, #63a4ff, #2a6fd6) }
+.now .node-fill::before { content: ''; position: absolute; left: 0; top: -8px; width: 200%; height: 10px; background: radial-gradient(circle at 8px 10px, transparent 7px, #63a4ff 8px) 0 0 / 16px 10px repeat-x }
+@media (prefers-reduced-motion: no-preference) {
+  .now .node-fill { animation: slosh 3s ease-in-out infinite }
+  .now .node-fill::before { animation: wave 1.2s linear infinite }
+  .now .node { animation: glow 2.4s ease-in-out infinite }
+}
+@keyframes slosh { 50% { transform: translateY(30%) } }
+@keyframes glow { 50% { box-shadow: 0 0 0 12px rgba(242, 193, 78, 0) } }
+@keyframes wave { to { transform: translateX(-16px) } }
+.node-n { position: relative; z-index: 1; font: 20px/1 var(--display); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .4) }
+.road-label { display: grid; line-height: 1.25 }
+.road-label strong { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #fff }
+.road-label .small { font-size: 12px; color: #9fb2d0 }
+.next .road-label strong { color: #9fb2d0 }
+.now .road-label strong { color: var(--gold) }
+.road.compact .node { width: 30px; height: 30px; border-width: 2px }
+.road.compact .node-n { font-size: 13px }
+.road.compact .road-step::before { top: 13px; height: 4px }
+.road.compact { grid-template-columns: repeat(9, minmax(44px, 1fr)) }
+.road.compact .road-label strong { font-size: 10px; color: var(--muted) }
+.road.compact .now .road-label strong { color: var(--navy) }
+.road.compact .next .node { background: #e7eef9; border-color: #cbd8ec }
+.road.compact .next .node-n { color: var(--muted); text-shadow: none }
+.road.compact .road-step::before { background: #e1e8f3 }
+
+/* Tasks */
+.tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px }
+.task { border: 2px solid #e1e8f3; border-radius: 16px; overflow: hidden; background: #fff }
+.task.overdue { border-color: #fbd0bb; background: #fffaf7 }
+.task.submitted { border-color: #bfe3ca; background: #f6fcf8 }
+.task-head { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: none; border: 0; cursor: pointer; text-align: left }
+.task-title { flex: 1; font-weight: 700; color: var(--navy) }
+.task-dot { width: 24px; height: 24px; flex: none; border-radius: 50%; border: 2px solid #cbd8ec; display: grid; place-items: center; font-size: 13px; font-weight: 900; color: #fff }
+.task-dot.on { background: var(--green); border-color: var(--green) }
+.task-body { padding: 0 16px; overflow: hidden }
+.task-body > :last-child { margin-bottom: 16px }
+.task-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px }
+label.btn { cursor: pointer }
+
+.checks { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 8px }
+.checks li { padding-left: 30px; position: relative }
+.checks li::before { content: '✓'; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: #e8f6ec; color: var(--green); font-weight: 900; font-size: 12px; display: grid; place-items: center }
+.plain { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px }
+.plain li { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #eef2f8 }
+.plain li:last-child { border-bottom: 0 }
+.note-card { display: grid; gap: 6px; padding: 16px 20px; border-radius: 16px; background: #fffbea; border: 2px solid #f3dc9a; color: var(--ink) }
+.learn-cta { background: linear-gradient(135deg, #f2fbf5, #fff) }
+
+/* Timeline */
+.timeline { list-style: none; margin: 0; padding: 0; position: relative }
+.timeline::before { content: ''; position: absolute; left: 17px; top: 6px; bottom: 6px; width: 2px; background: #e1e8f3 }
+.tl { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 0 0 18px }
+.tl-ico { position: relative; z-index: 1; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--wash); border: 2px solid #d3deee; font-size: 15px }
+.tl-milestone .tl-ico { background: #fff6dc; border-color: var(--gold) }
+.tl-stage .tl-ico { background: #e8f6ec; border-color: #6fd08f }
+.tl-reminder .tl-ico { background: #fff1ea; border-color: #fbd0bb }
+.tl-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--navy) }
+.tl-body { margin: 4px 0; white-space: pre-line }
