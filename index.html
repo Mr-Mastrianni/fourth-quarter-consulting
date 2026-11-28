@@ -83,8 +83,9 @@ nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-f
 .links a:not(.btn){font-weight:600;text-decoration:none;color:var(--muted)}
 .links a:not(.btn):hover{color:var(--blue)}
 .links .btn{min-height:48px;font-size:16px;padding:0 20px}
+.links .login{margin-right:-12px}
 @media(max-width:860px){.links a:not(.btn){display:none}.wordmark{font-size:18px}}
-@media(max-width:480px){.nav .wordmark small{display:none}.nav .wordmark{font-size:16px}.brand svg{width:48px;height:56px}.links .btn{padding:0 14px;font-size:15px;min-height:44px}}
+@media(max-width:480px){.links .login{display:none}.nav .wordmark small{display:none}.nav .wordmark{font-size:16px}.brand svg{width:48px;height:56px}.links .btn{padding:0 14px;font-size:15px;min-height:44px}}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;background:radial-gradient(1200px 600px at 80% 20%,#dce9fb,transparent 60%),linear-gradient(180deg,#f5f8fd,#fff);overflow:hidden}
@@ -233,6 +234,7 @@ footer a{color:#c8d5ea}
       <a href="#services">Services</a>
       <a href="#how">How it works</a>
       <a href="#philosophy">Philosophy</a>
+      <a class="btn btn-ghost login" href="https://portal.fourthquarterconsulting.net/login"><span class="hide-s">Client </span>Login</a>
       <a class="btn btn-book" href="#booking">Book<span class="hide-s"> Consultation</span></a>
     </div>
   </div>
@@ -354,12 +356,12 @@ footer a{color:#c8d5ea}
 <footer>
   <div class="wrap foot">
     <a class="brand" href="#home" style="color:#fff"><svg viewBox="0 0 200 230" style="width:56px;height:64px" aria-hidden="true"><use href="#shield"/></svg><span class="wordmark">FOURTH QUARTER<small>CONSULTING LLC</small></span></a>
-    <div><a href="https://FourthQuarterConsulting.net">FourthQuarterConsulting.net</a><br>© <span id="yr">2026</span> Fourth Quarter Consulting LLC. All rights reserved.</div>
+    <div><a href="https://FourthQuarterConsulting.net">FourthQuarterConsulting.net</a> · <a href="https://portal.fourthquarterconsulting.net/login">Client Login</a> · <a href="https://portal.fourthquarterconsulting.net/start">Become a client</a><br>© <span id="yr">2026</span> Fourth Quarter Consulting LLC. All rights reserved.</div>
     <a class="btn btn-book" href="#booking">Book a Consultation</a>
   </div>
 </footer>
 
-<div class="mbar"><a class="btn btn-ghost" href="tel:8775151356">Call</a><a class="btn btn-book" href="#booking">Book Consultation</a></div>
+<div class="mbar"><a class="btn btn-ghost" href="tel:8775151356">Call</a><a class="btn btn-ghost" href="https://portal.fourthquarterconsulting.net/login">Login</a><a class="btn btn-book" href="#booking">Book Consultation</a></div>
 
 <script>
 {
