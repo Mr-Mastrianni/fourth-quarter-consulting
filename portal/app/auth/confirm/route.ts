@@ -2,6 +2,7 @@ import type { EmailOtpType } from '@supabase/supabase-js'
 import { NextResponse, type NextRequest } from 'next/server'
 import { isDemo } from '@/lib/config'
 import { safeNext } from '@/lib/safe-next'
+import { landingFor } from '@/lib/landing'
 import { createClient } from '@/lib/supabase/server'
 
 /** Landing spot for the sign-in link in the email. */
@@ -21,5 +22,5 @@ export async function GET(req: NextRequest) {
 
   if (!ok) return NextResponse.redirect(new URL(`/login?error=link&next=${encodeURIComponent(next)}`, req.url))
   await supabase.rpc('claim_client')
-  return NextResponse.redirect(new URL(next, req.url))
+  return NextResponse.redirect(new URL(await landingFor(supabase, next), req.url))
 }

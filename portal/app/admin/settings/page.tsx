@@ -6,12 +6,13 @@ import { emailReady } from '@/lib/email'
 import { getSettings, listLeads } from '@/lib/leads'
 import { CopyButton } from '../_components/CopyButton'
 import { Hero, SetupNotice } from '../_components/ui'
-import { saveSettings } from './actions'
+import { addAdmin, listAdmins, removeAdmin, saveSettings } from './actions'
+import { requireAdmin } from '@/lib/auth'
 
 export const metadata: Metadata = { title: 'Settings' }
 
 export default async function SettingsPage() {
-  const [s, { ready }] = await Promise.all([getSettings(), listLeads()])
+  const [s, { ready }, admins, me] = await Promise.all([getSettings(), listLeads(), listAdmins(), requireAdmin()])
   const checks = [
     { name: 'Database (Supabase)', on: !isDemo, fix: 'Add the Supabase URL and publishable key in Vercel.' },
     { name: 'Command-center tables', on: ready, fix: 'Run portal-command-center.sql in the Supabase SQL Editor.' },
@@ -59,6 +60,26 @@ export default async function SettingsPage() {
               <label className="field">Replies go to<input className="input" name="reply_to" type="email" defaultValue={s.reply_to ?? ''} maxLength={200} /></label>
             </ActionForm>
           )}
+        </section>
+
+        <section className="panel" id="team">
+          <div className="panel-head"><h2>Team admins</h2><span className="pill">{admins.length}</span></div>
+          <ul className="plain">
+            {admins.map((a) => (
+              <li key={a.id}>
+                <span><strong>{a.full_name ?? a.email}</strong>{a.full_name && <><br /><span className="small muted">{a.email}</span></>}</span>
+                {a.id === me.userId ? <span className="pill green">You</span> : (
+                  <ActionForm action={removeAdmin} submit="Remove" className="inline-form ghost" reset={false} confirm={`Remove admin access for ${a.email}?`}>
+                    <input type="hidden" name="id" value={a.id} />
+                  </ActionForm>
+                )}
+              </li>
+            ))}
+          </ul>
+          <ActionForm action={addAdmin} submit="Make admin">
+            <label className="field">Add a team member by email<input className="input" name="email" type="email" required maxLength={200} placeholder="teammate@email.com" /></label>
+            <p className="small muted" style={{ margin: 0 }}>Admins can see every client and lead. If they have never signed in, they get an invite email.</p>
+          </ActionForm>
         </section>
 
         <section className="panel" id="form" style={{ gridColumn: '1 / -1' }}>

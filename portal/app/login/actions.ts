@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import { z } from 'zod'
 import { isDemo, SITE_URL } from '@/lib/config'
 import { safeNext } from '@/lib/safe-next'
+import { landingFor } from '@/lib/landing'
 import { createClient } from '@/lib/supabase/server'
 
 export type LoginState = { step: 'email' | 'code'; email?: string; error?: string; info?: string }
@@ -37,5 +38,5 @@ export async function verifyCode(_: LoginState, form: FormData): Promise<LoginSt
   const { error } = await supabase.auth.verifyOtp({ email: email.data, token, type: 'email' })
   if (error) return { step: 'code', email: email.data, error: 'That code did not work or has expired. Request a new one.' }
   await supabase.rpc('claim_client')
-  redirect(next)
+  redirect(await landingFor(supabase, next))
 }
