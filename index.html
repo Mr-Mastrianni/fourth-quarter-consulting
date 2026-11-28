@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fourth Quarter Consulting</title>
+<meta name="description" content="Elite consulting, financial services, credit building and funding, and comprehensive education designed to help you navigate your wealth and secure your legacy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 230%22%3E%3Cpath d=%22M100 4C130 20 162 25 192 23V110C192 172 150 208 100 227C50 208 8 172 8 110V23C38 25 70 20 100 4Z%22 fill=%22%23c9d2de%22/%3E%3Cpath d=%22M100 18C127 32 153 36 178 35V110C178 162 143 194 100 211C57 194 22 162 22 110V35C47 36 73 32 100 18Z%22 fill=%22%230b2350%22/%3E%3Ctext x=%22100%22 y=%22160%22 text-anchor=%22middle%22 font-family=%22Arial Black,Arial%22 font-weight=%22900%22 font-size=%22130%22 fill=%22%23fff%22%3E4%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a coach in the final minutes: confident, loud headlines, plain calm body copy.
+   IDEA: a championship banner on game night; the brand shield is the hero, money is the score.
+   PICTURE: the 4th-quarter shield, big and alive (waving flag, rising bars, shine) over falling bills.
+   COLOUR and TYPE: logo navy + royal blue + silver; money green and gold only inside headline fills. Anton blocks, Inter body.
+   LAYOUT: every band ends in a booking button; sticky nav button and a phone bar keep booking one tap away. */
+:root{color-scheme:light;--navy:#0b2350;--navy2:#12336f;--blue:#3f7fd9;--sky:#8fb9f0;--silver:#c9d2de;--ink:#0f1b33;--muted:#44506a;--paper:#ffffff;--wash:#eef3fb;--green:#1f7a43;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.eyebrow{display:inline-block;font-weight:700;font-size:15px;color:var(--blue);background:#e3edfc;border:1px solid #c7daf7;border-radius:999px;padding:6px 14px;margin:0 0 18px}
+.dark .eyebrow{background:rgba(143,185,240,.12);border-color:rgba(143,185,240,.35);color:var(--sky)}
+p{margin:0 0 1em;max-width:62ch}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--muted)}
+.dark{background:var(--navy);color:#fff}.dark .lead,.dark p{color:#d6e0f0}
+
+/* ---------- BIG BLOCK HEADLINES ---------- */
+.big{font-family:Anton,Impact,"Arial Narrow Bold",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:.01em;margin:0 0 .35em;text-wrap:balance}
+.h1{font-size:clamp(54px,7.2vw,118px)}
+.h2{font-size:clamp(44px,6.4vw,96px)}
+.w,.f{display:inline-block;white-space:nowrap}
+/* liquid fill: a wave image rises inside the letters and keeps rolling */
+.liquid .f,.liquid:not(.split){color:transparent;-webkit-text-stroke:2px var(--navy);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2363a4ff'/%3E%3Cstop offset='.55' stop-color='%232a6fd6'/%3E%3Cstop offset='1' stop-color='%230b2350'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 133 C75 103 150 103 225 133 S375 163 450 133 S525 103 600 133 V400 H0Z' fill='url(%23g)'/%3E%3Cpath d='M0 140 C75 120 150 150 225 140 S375 118 450 140 S525 160 600 140' fill='none' stroke='%23d8e8ff' stroke-width='6' opacity='.7'/%3E%3C/svg%3E");
+  background-size:600px 300%;background-repeat:repeat-x;background-position:0 46%;
+  -webkit-background-clip:text;background-clip:text;filter:drop-shadow(4px 5px 0 rgba(11,35,80,.18))}
+.dark .liquid .f,.dark .liquid:not(.split){-webkit-text-stroke-color:var(--sky);filter:drop-shadow(4px 5px 0 rgba(0,0,0,.35))}
+/* money fill: tiled bills fall through the letters with a gold shine */
+.money .f,.money:not(.split){color:transparent;-webkit-text-stroke:2.5px #0c3f21;
+  background-image:linear-gradient(110deg,transparent 35%,rgba(255,226,130,.75) 48%,transparent 60%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='72' viewBox='0 0 120 72'%3E%3Crect width='120' height='72' fill='%23237a45'/%3E%3Cg transform='rotate(-8 60 36)'%3E%3Crect x='8' y='12' width='104' height='48' rx='4' fill='%2334904f' stroke='%2398d1a6' stroke-width='3'/%3E%3Ccircle cx='60' cy='36' r='15' fill='%23a9dcb4'/%3E%3Ctext x='60' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='22' text-anchor='middle' fill='%231f6b3b'%3E$%3C/text%3E%3Ccircle cx='22' cy='24' r='4' fill='%23d9f2c9'/%3E%3Ccircle cx='98' cy='48' r='4' fill='%23d9f2c9'/%3E%3C/g%3E%3Ccircle cx='112' cy='66' r='9' fill='%23f2c14e' stroke='%23b8860b' stroke-width='2'/%3E%3C/svg%3E");
+  background-size:300% 100%,120px 72px;background-position:120% 0,0 0;
+  -webkit-background-clip:text;background-clip:text;filter:drop-shadow(4px 5px 0 rgba(15,77,41,.22))}
+.dark .money .f,.dark .money:not(.split){-webkit-text-stroke-color:var(--gold);filter:drop-shadow(4px 5px 0 rgba(0,0,0,.4))}
+.ink{color:var(--navy)}
+@media (prefers-reduced-motion:no-preference){
+  .liquid .f{animation:fill 2.6s cubic-bezier(.3,.7,.2,1) both,roll 5s linear infinite;animation-play-state:paused}
+  .money .f{animation:money 7s linear infinite;animation-play-state:paused}
+  .in .f{animation-play-state:running}
+  .js .split .w{opacity:0}
+  .js .split.in .w{animation:pop .8s cubic-bezier(.2,1.7,.35,1) calc(var(--i)*110ms) both}
+}
+@keyframes pop{from{opacity:0;transform:translateY(.45em) scale(.55) rotate(-4deg)}to{opacity:1;transform:none}}
+@keyframes fill{from{background-position-y:0%}to{background-position-y:46%}}
+@keyframes roll{to{background-position-x:-600px}}
+@keyframes money{0%{background-position:120% 0,0 0}100%{background-position:-20% 0,120px 288px}}
+
+/* ---------- BUTTONS ---------- */
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:14px;font:800 18px/1 Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-book{background:linear-gradient(180deg,#4a8ae6,#2563c9);color:#fff;box-shadow:0 6px 0 #173f86,0 14px 30px rgba(37,99,201,.35)}
+.btn-book:hover{transform:translateY(-2px);box-shadow:0 8px 0 #173f86,0 18px 34px rgba(37,99,201,.45)}
+.btn-book:active{transform:translateY(4px);box-shadow:0 2px 0 #173f86}
+.btn-ghost{background:#fff;color:var(--navy);border:2px solid var(--silver)}
+.dark .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+@media (prefers-reduced-motion:no-preference){.pulse{animation:pulse 2.4s ease-in-out infinite}}
+@keyframes pulse{0%,100%{box-shadow:0 6px 0 #173f86,0 14px 30px rgba(37,99,201,.35),0 0 0 0 rgba(63,127,217,.5)}50%{box-shadow:0 6px 0 #173f86,0 14px 30px rgba(37,99,201,.35),0 0 0 14px rgba(63,127,217,0)}}
+
+/* ---------- NAV ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e3e9f2}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:62px;height:72px;flex:none}
+.wordmark{font-family:Anton,Impact,sans-serif;line-height:1;color:var(--navy);font-size:22px;letter-spacing:.06em}
+.wordmark small{display:block;font:700 12px/1.4 Inter,sans-serif;letter-spacing:.32em;color:var(--blue);margin-top:4px}
+.links{display:flex;align-items:center;gap:26px}
+.links a:not(.btn){font-weight:600;text-decoration:none;color:var(--muted)}
+.links a:not(.btn):hover{color:var(--blue)}
+.links .btn{min-height:48px;font-size:16px;padding:0 20px}
+@media(max-width:860px){.links a:not(.btn){display:none}.wordmark{font-size:18px}}
+@media(max-width:480px){.nav .wordmark small{display:none}.nav .wordmark{font-size:16px}.brand svg{width:48px;height:56px}.links .btn{padding:0 14px;font-size:15px;min-height:44px}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;background:radial-gradient(1200px 600px at 80% 20%,#dce9fb,transparent 60%),linear-gradient(180deg,#f5f8fd,#fff);overflow:hidden}
+#rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 45%,#000 70%);mask-image:linear-gradient(90deg,transparent 0,transparent 45%,#000 70%)}
+@media(max-width:900px){#rain{opacity:.3;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 30%,transparent 45%);mask-image:linear-gradient(180deg,#000 0,#000 30%,transparent 45%)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(56px,7vw,96px)}
+.emblem{display:grid;justify-items:center;text-align:center}
+.emblem svg{width:min(400px,78vw);height:auto;filter:drop-shadow(0 28px 40px rgba(11,35,80,.35))}
+.emblem .wordmark{font-size:clamp(28px,3vw,40px);margin-top:14px}
+.emblem .wordmark small{font-size:clamp(13px,1.2vw,16px)}
+@media (prefers-reduced-motion:no-preference){.emblem svg{animation:drop 1.1s cubic-bezier(.2,1.5,.4,1) both,float 6s 1.2s ease-in-out infinite}}
+@keyframes drop{from{transform:translateY(-60px) scale(.7) rotate(-8deg);opacity:0}}
+@keyframes float{50%{transform:translateY(-12px)}}
+.phone-line{margin-top:18px;font-weight:600;color:var(--muted)}
+.phone-line a{color:var(--navy);font-weight:800;text-decoration:none;white-space:nowrap}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.emblem{order:-1}.emblem svg{width:min(260px,60vw)}}
+
+/* ---------- MARQUEE ---------- */
+.ticker{background:var(--navy);color:#fff;overflow:hidden;border-block:4px solid var(--blue)}
+.track{display:flex;width:max-content;gap:48px;padding:16px 0;font-family:Anton,Impact,sans-serif;font-size:clamp(22px,2.6vw,32px);text-transform:uppercase;letter-spacing:.03em}
+.track span{white-space:nowrap}.track b{color:var(--gold);font-weight:400}
+@media (prefers-reduced-motion:no-preference){.track{animation:tick 30s linear infinite}}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- SERVICES ---------- */
+.center{text-align:center}.center p{margin-inline:auto}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;margin-top:48px}.card{grid-column:span 2}.card:nth-child(n+4){grid-column:span 3}
+.card{position:relative;background:var(--wash);border:2px solid #dbe5f3;border-radius:24px;padding:32px 28px 28px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px rgba(11,35,80,.14);border-color:var(--sky)}
+.card .ico{width:64px;height:64px;border-radius:18px;background:var(--navy);display:grid;place-items:center;margin-bottom:20px}
+.card .ico svg{width:32px;height:32px;stroke:var(--sky);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;line-height:1.05;margin:0 0 12px;color:var(--navy)}
+.card p{color:var(--muted);flex:1}
+.card a{font-weight:800;color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.card a:hover{text-decoration:underline}
+@media(max-width:900px){.cards{grid-template-columns:1fr}.card,.card:nth-child(n+4){grid-column:auto}}
+
+/* ---------- STEPS ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:40px 0 8px;counter-reset:s}
+.step{background:#fff;border-radius:22px;padding:28px;border:2px solid #dbe5f3;position:relative}
+.step b{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;font:400 30px/1 Anton,Impact,sans-serif;margin-bottom:14px;box-shadow:0 4px 0 #173f86}
+.step h3{margin:0 0 6px;font-size:21px;color:var(--navy)}
+.step p{margin:0;color:var(--muted)}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+
+/* ---------- PHILOSOPHY ---------- */
+.philo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.clock{background:#071839;border:4px solid #284a86;border-radius:28px;padding:28px;text-align:center;box-shadow:inset 0 0 40px rgba(63,127,217,.25)}
+.clock .q{font:400 clamp(90px,14vw,170px)/1 Anton,Impact,sans-serif;color:var(--gold);text-shadow:0 0 24px rgba(242,193,78,.45)}
+.clock .lbl{font-weight:800;letter-spacing:.2em;color:var(--sky);font-size:14px}
+.clock .time{font:400 clamp(44px,6vw,72px)/1 Anton,Impact,sans-serif;color:#fff;margin-top:10px;font-variant-numeric:tabular-nums}
+.ticks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px}
+.ticks svg{width:26px;height:26px;flex:none;stroke:var(--gold);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){.philo{grid-template-columns:1fr}}
+
+/* ---------- BOOKING ---------- */
+.booking{background:var(--wash)}
+.book-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border-radius:32px;overflow:hidden;box-shadow:0 30px 60px rgba(11,35,80,.15);margin-top:36px}
+.contact{background:var(--navy);color:#fff;padding:clamp(28px,4vw,52px)}
+.contact h3{font:400 36px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 8px}
+.contact p{color:#c8d5ea}
+.ci{display:flex;gap:14px;align-items:flex-start;margin-top:26px}
+.ci .i{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
+.ci svg{width:24px;height:24px;stroke:var(--sky);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ci small{display:block;color:#9fb2d2;font-weight:600;font-size:14px}
+.ci a,.ci span{font-weight:700;font-size:19px;text-decoration:none;overflow-wrap:anywhere}
+.ci a:hover{color:var(--sky)}
+form,.done{background:#fff;padding:clamp(28px,4vw,52px)}
+form h3,.done h3{font-size:26px;margin:0 0 20px;color:var(--navy)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.f{display:grid;gap:6px;margin-bottom:18px}
+label{font-weight:700;font-size:15px;color:var(--ink)}
+input,select,textarea{font:16px/1.4 Inter,sans-serif;padding:14px 16px;border-radius:12px;border:2px solid #d3dceb;background:#f7f9fd;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff}
+textarea{resize:vertical;min-height:120px}
+form .btn{width:100%;min-height:62px;font-size:20px}
+.fine{font-size:14px;color:var(--muted);margin:12px 0 0}
+.done{display:none}
+.done.show{display:block}
+.done .ok{width:72px;height:72px;border-radius:50%;background:#dff3e6;display:grid;place-items:center;margin-bottom:16px}
+.done pre{white-space:pre-wrap;background:var(--wash);padding:16px;border-radius:12px;font:14px/1.5 Inter,sans-serif;max-height:220px;overflow:auto}
+@media(max-width:900px){.book-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+
+/* ---------- FOOTER & MOBILE BAR ---------- */
+footer{background:#06132e;color:#9fb2d2;padding:48px 0 120px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+footer .wordmark{color:#fff}
+footer a{color:#c8d5ea}
+@media(max-width:480px){.hide-s{display:none}}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #dbe5f3;box-shadow:0 -8px 24px rgba(11,35,80,.12)}
+.mbar .btn{flex:1;min-height:52px;font-size:16px;padding:0 10px}.mbar .btn-ghost{flex:.6}
+@media(max-width:760px){.mbar{display:flex}}
+@media(min-width:761px){footer{padding-bottom:48px}}
+</style>
+</head>
+<body>
+
+<!-- Reusable animated emblem -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".45" stop-color="#aeb9c8"/><stop offset=".7" stop-color="#e6ebf2"/><stop offset="1" stop-color="#8794a8"/></linearGradient>
+    <linearGradient id="navyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173f86"/><stop offset="1" stop-color="#0a1f4a"/></linearGradient>
+    <linearGradient id="four" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#dfe6ef"/><stop offset="1" stop-color="#a9b6c8"/></linearGradient>
+    <linearGradient id="barg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0f5"/><stop offset="1" stop-color="#3f7fd9"/></linearGradient>
+    <clipPath id="inner"><path d="M100 18C127 32 153 36 178 35V110C178 162 143 194 100 211C57 194 22 162 22 110V35C47 36 73 32 100 18Z"/></clipPath>
+    <symbol id="shield" viewBox="0 0 200 230">
+      <path d="M100 4C130 20 162 25 192 23V110C192 172 150 208 100 227C50 208 8 172 8 110V23C38 25 70 20 100 4Z" fill="url(#silver)"/>
+      <path d="M100 18C127 32 153 36 178 35V110C178 162 143 194 100 211C57 194 22 162 22 110V35C47 36 73 32 100 18Z" fill="url(#navyg)"/>
+      <g clip-path="url(#inner)">
+        <g class="bars" fill="url(#barg)">
+          <rect x="104" y="160" width="13" height="40" style="--d:0s"/>
+          <rect x="122" y="146" width="13" height="54" style="--d:.15s"/>
+          <rect x="140" y="130" width="13" height="70" style="--d:.3s"/>
+          <rect x="158" y="112" width="13" height="88" style="--d:.45s"/>
+        </g>
+        <path d="M30 192C80 204 140 190 182 140" fill="none" stroke="url(#silver)" stroke-width="5" stroke-linecap="round"/>
+        <rect class="shine" x="-60" y="0" width="34" height="240" fill="#fff" opacity=".18" transform="skewX(-18)"/>
+      </g>
+      <line x1="80" y1="44" x2="72" y2="124" stroke="url(#silver)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="80" cy="42" r="5" fill="#fff"/>
+      <path fill="#6ea2ee" d="M80 48C100 40 116 58 140 46L132 64L142 78C118 90 102 70 79 80Z">
+        <animate attributeName="d" dur="2.6s" repeatCount="indefinite" values="M80 48C100 40 116 58 140 46L132 64L142 78C118 90 102 70 79 80Z;M80 48C102 58 118 38 142 52L134 68L144 82C120 72 100 92 79 80Z;M80 48C100 40 116 58 140 46L132 64L142 78C118 90 102 70 79 80Z"/>
+      </path>
+      <text x="104" y="158" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="120" fill="url(#four)" stroke="#0a1f4a" stroke-width="2" transform="skewX(-10) translate(22 0)">4</text>
+    </symbol>
+  </defs>
+</svg>
+<style>
+@media (prefers-reduced-motion:no-preference){
+  .bars rect{transform-box:fill-box;transform-origin:50% 100%;animation:grow 3.2s var(--d) cubic-bezier(.3,1.4,.4,1) infinite}
+  .shine{animation:sweep 4.5s 1s ease-in-out infinite}
+}
+@keyframes grow{0%{transform:scaleY(.15)}35%,85%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
+@keyframes sweep{0%{transform:skewX(-18deg) translateX(0)}45%,100%{transform:skewX(-18deg) translateX(330px)}}
+</style>
+
+<nav aria-label="Main">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Fourth Quarter Consulting, home">
+      <svg viewBox="0 0 200 230" aria-hidden="true"><use href="#shield"/></svg>
+      <span class="wordmark">FOURTH QUARTER<small>CONSULTING LLC</small></span>
+    </a>
+    <div class="links">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#philosophy">Philosophy</a>
+      <a class="btn btn-book" href="#booking">Book<span class="hide-s"> Consultation</span></a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="home">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Empowering Your Financial Future</p>
+      <h1 class="big h1"><span class="split liquid" data-split>Finish Strong</span><br><span class="split money" data-split>In The Fourth Quarter.</span></h1>
+      <p class="lead">Elite consulting, financial services, and comprehensive education designed to help you navigate your wealth and secure your legacy.</p>
+      <div class="cta-row">
+        <a class="btn btn-book pulse" href="#booking">Book a Consultation <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="tel:8775151356">Call (877) 515-1356</a>
+      </div>
+      <p class="phone-line">Prefer to talk now? Call <a href="tel:8775151356">877-515-1356</a></p>
+    </div>
+    <div class="emblem">
+      <svg viewBox="0 0 200 230" role="img" aria-label="Fourth Quarter Consulting shield logo"><use href="#shield"/></svg>
+      <div class="wordmark">FOURTH QUARTER<small>CONSULTING · LLC</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Our Expertise</p>
+      <h2 class="big h2 split liquid" data-split>Everything you need for the final stretch.</h2>
+      <p class="lead">At Fourth Quarter Consulting, we don't just advise; we educate. Our dual approach ensures you're not only well-positioned but fully aware of the mechanics driving your success.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="cta-row" style="justify-content:center"><a class="btn btn-book" href="#booking">Book a Consultation <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
+<section class="band booking" id="how" style="padding-top:clamp(56px,7vw,96px)">
+  <div class="wrap center">
+    <p class="eyebrow">How it works</p>
+    <h2 class="big h2 split money" data-split>Three plays to your game plan.</h2>
+    <div class="steps" style="text-align:left">
+      <div class="step"><b>1</b><h3>Request a consultation</h3><p>Fill out the short form below or call us directly at 877-515-1356.</p></div>
+      <div class="step"><b>2</b><h3>We confirm your time</h3><p>We contact you shortly to confirm your appointment.</p></div>
+      <div class="step"><b>3</b><h3>Get your roadmap</h3><p>We analyze where you stand and build a plan toward your goals.</p></div>
+    </div>
+    <div class="cta-row" style="justify-content:center"><a class="btn btn-book" href="#booking">Start step 1 <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
+<section class="band dark" id="philosophy">
+  <div class="wrap philo">
+    <div class="clock" aria-hidden="true">
+      <div class="lbl">QUARTER</div>
+      <div class="q">4TH</div>
+      <div class="lbl">TIME TO EXECUTE</div>
+      <div class="time" id="clock">2:00</div>
+    </div>
+    <div>
+      <h2 class="big h2 split liquid" data-split>Why “Fourth Quarter”?</h2>
+      <p class="lead">In sports, the fourth quarter is where the game is decided. It requires intense focus, refined strategy, and perfect execution. The same applies to your financial life.</p>
+      <p>Whether you are nearing retirement, scaling a business, or restructuring your wealth, you are in your critical timeframe. We provide the expertise and educational framework to ensure you execute flawlessly when it matters most.</p>
+      <ul class="ticks" id="ticks"></ul>
+      <div class="cta-row"><a class="btn btn-book" href="#booking">Book a Consultation <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="tel:8775151356">Call now</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band booking" id="booking">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Book your consultation</p>
+      <h2 class="big h2 split money" data-split>Let's get you booked.</h2>
+      <p class="lead">Ready to secure your strategy? Reach out today to schedule your consultation.</p>
+    </div>
+    <div class="book-grid">
+      <div class="contact">
+        <h3>Get in touch</h3>
+        <p>Rather talk it through? Call or email and we'll set your time.</p>
+        <div class="ci"><div class="i"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><small>Call us directly</small><a href="tel:8775151356">877-515-1356</a></div></div>
+        <div class="ci"><div class="i"><svg viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-9 5.7a2 2 0 0 1-2 0L2 7"/></svg></div><div><small>Email address</small><a href="mailto:info@fourthquarterconsulting.net">info@fourthquarterconsulting.net</a></div></div>
+        <div class="ci"><div class="i"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div><small>Headquarters</small><span>3400 Cottage Way Ste G2 #36061<br>Sacramento, CA 95825</span></div></div>
+      </div>
+      <div>
+        <form id="form" novalidate>
+          <h3>Request a consultation</h3>
+          <div class="row">
+            <div class="f"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required placeholder="John Doe"></div>
+            <div class="f"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="john@example.com"></div>
+          </div>
+          <div class="row">
+            <div class="f"><label for="service">Service of interest</label>
+              <select id="service" name="service"><option value="">Select a service…</option><option>Financial Planning</option><option>Wealth Education</option><option>Risk Management</option><option>Credit Building</option><option>Credit Funding</option><option>General Consultation</option></select></div>
+            <div class="f"><label for="phone">Phone number (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 000-0000"></div>
+          </div>
+          <div class="f"><label for="msg">Message / goals</label><textarea id="msg" name="msg" placeholder="Briefly describe what you'd like to discuss…"></textarea></div>
+          <p id="err" class="fine" role="alert" style="color:#b42318;font-weight:700"></p>
+          <button class="btn btn-book" type="submit">Secure Your Appointment</button>
+          <p class="fine">Or call <a href="tel:8775151356">877-515-1356</a>. We'll contact you shortly to confirm your appointment.</p>
+        </form>
+        <div class="done" id="done" aria-live="polite">
+          <div class="ok"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1f7a43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></div>
+          <h3>One last step: press Send</h3>
+          <p>Your email app should have opened with your request addressed to info@fourthquarterconsulting.net. Press Send there and we'll contact you shortly to confirm your appointment.</p>
+          <p>If nothing opened, copy your request below and email it, or call <a href="tel:8775151356">877-515-1356</a>.</p>
+          <pre id="summary"></pre>
+          <div class="cta-row"><button class="btn btn-ghost" type="button" id="copy">Copy my request</button><button class="btn btn-ghost" type="button" id="again">Edit request</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#home" style="color:#fff"><svg viewBox="0 0 200 230" style="width:56px;height:64px" aria-hidden="true"><use href="#shield"/></svg><span class="wordmark">FOURTH QUARTER<small>CONSULTING LLC</small></span></a>
+    <div><a href="https://FourthQuarterConsulting.net">FourthQuarterConsulting.net</a><br>© <span id="yr">2026</span> Fourth Quarter Consulting LLC. All rights reserved.</div>
+    <a class="btn btn-book" href="#booking">Book a Consultation</a>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-ghost" href="tel:8775151356">Call</a><a class="btn btn-book" href="#booking">Book Consultation</a></div>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// services
+const icons = {
+  up:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  card:'<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><line x1="6" x2="10" y1="15" y2="15"/>',
+  cash:'<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+  shield:'<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>'
+};
+const services = [
+  ['up','Financial Planning','Comprehensive blueprints for your financial journey. We analyze your current standing and construct a roadmap to achieve your ultimate goals.'],
+  ['book','Wealth Education','Knowledge is the highest-yielding asset. We provide in-depth educational resources to ensure you understand every aspect of your portfolio.'],
+  ['shield','Risk Management',"Protecting what you've built. We evaluate potential vulnerabilities and implement robust strategies to safeguard your legacy."],
+  ['card','Credit Building','Strong credit opens doors. We break down what drives your scores and build a step-by-step plan to strengthen your personal and business credit profile.'],
+  ['cash','Credit Funding','Get positioned for the capital you need. We help you prepare your profile and paperwork so you approach business credit lines and financing options ready and with confidence.']
+];
+document.getElementById('cards').innerHTML = services.map(([i,t,d]) =>
+  `<article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[i]}</svg></div><h3>${t}</h3><p>${d}</p><a href="#booking" data-svc="${t}">Book a ${t.toLowerCase()} consult <span aria-hidden="true">→</span></a></article>`).join('');
+document.getElementById('ticks').innerHTML = ['Precision Strategy','Transparent Education','Unwavering Integrity'].map(t =>
+  `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m9 11 3 3L22 4"/></svg>${t}</li>`).join('');
+const words = ['Financial Planning','Wealth Education','Risk Management','Credit Building','Credit Funding','Book your consultation','Finish strong'];
+const run = words.map(w => `<span>${w}</span><b>$</b>`).join('');
+document.getElementById('track').innerHTML = run + run;
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-svc]');
+  if (a) document.getElementById('service').value = a.dataset.svc;
+});
+
+// split headlines into words that pop in
+document.querySelectorAll('[data-split]').forEach(el => {
+  const label = el.textContent;
+  el.setAttribute('aria-label', label);
+  el.innerHTML = label.split(' ').map((w,i) => `<span class="w" aria-hidden="true" style="--i:${i}"><span class="f">${w}</span></span>`).join(' ');
+});
+const seen = new IntersectionObserver(es => es.forEach(en => {
+  en.target.classList.toggle('in', en.isIntersecting || en.target.classList.contains('once'));
+  if (en.isIntersecting) en.target.classList.add('once');
+}), {threshold:.25});
+document.querySelectorAll('.split').forEach(el => seen.observe(el));
+
+// shot clock counts down while visible, then resets
+const clock = document.getElementById('clock');
+let t = 120, clockOn = false;
+new IntersectionObserver(es => { clockOn = es[0].isIntersecting; }).observe(clock);
+if (!reduce) setInterval(() => { if (!clockOn) return; t = t > 0 ? t - 1 : 120; clock.textContent = `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`; }, 1000);
+
+// SMIL flag: stop it for reduced motion
+if (reduce) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
+
+// falling money in the hero
+const cv = document.getElementById('rain'), ctx = cv.getContext('2d');
+let W = 0, H = 0, bits = [], heroOn = true;
+const size = () => { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; W = r.width; H = r.height; cv.width = W*d; cv.height = H*d; ctx.setTransform(d,0,0,d,0,0); };
+const make = top => ({x: Math.random()*W, y: top ? -40 : Math.random()*H, v: .4 + Math.random()*.8, r: Math.random()*6, s: (Math.random()-.5)*.02, coin: Math.random() < .3, k: .6 + Math.random()*.6});
+const drawBit = b => {
+  ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.scale(b.k, b.k);
+  if (b.coin) { ctx.fillStyle='#f2c14e'; ctx.strokeStyle='#b8860b'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(0,0,11,0,7); ctx.fill(); ctx.stroke(); }
+  else { ctx.fillStyle='#48a565'; ctx.strokeStyle='#1f6b3b'; ctx.lineWidth=2; ctx.fillRect(-22,-11,44,22); ctx.strokeRect(-22,-11,44,22); ctx.fillStyle='#e8f6dc'; ctx.beginPath(); ctx.arc(0,0,7,0,7); ctx.fill(); ctx.fillStyle='#1f6b3b'; ctx.font='bold 10px Arial'; ctx.textAlign='center'; ctx.fillText('$',0,4); }
+  ctx.restore();
+};
+const ro = new ResizeObserver(() => { size(); bits = Array.from({length: Math.round(W/45)}, () => make(false)); if (reduce) { ctx.clearRect(0,0,W,H); bits.forEach(drawBit); } });
+ro.observe(cv);
+new IntersectionObserver(es => { heroOn = es[0].isIntersecting; }).observe(cv);
+const loop = () => {
+  if (heroOn) { ctx.clearRect(0,0,W,H); bits.forEach(b => { b.y += b.v; b.r += b.s; b.x += Math.sin(b.y/60)*.4; if (b.y > H+40) Object.assign(b, make(true)); drawBit(b); }); }
+  requestAnimationFrame(loop);
+};
+if (!reduce) requestAnimationFrame(loop);
+
+// booking form: build the request, open the email app, show it on screen too
+const form = document.getElementById('form'), done = document.getElementById('done'), err = document.getElementById('err');
+let text = '';
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  if (!v('name') || !/^\S+@\S+\.\S+$/.test(v('email'))) { err.textContent = 'Please add your name and a valid email so we can confirm your appointment.'; return; }
+  err.textContent = '';
+  text = `Consultation request\n\nName: ${v('name')}\nEmail: ${v('email')}\nPhone: ${v('phone') || 'not given'}\nService: ${v('service') || 'not chosen'}\n\nGoals:\n${v('msg') || 'not given'}`;
+  document.getElementById('summary').textContent = text;
+  form.style.display = 'none'; done.classList.add('show');
+  location.href = `mailto:info@fourthquarterconsulting.net?subject=${encodeURIComponent('Consultation request: ' + v('name'))}&body=${encodeURIComponent(text)}`;
+});
+document.getElementById('again').addEventListener('click', () => { done.classList.remove('show'); form.style.display = ''; });
+document.getElementById('copy').addEventListener('click', async ev => {
+  try { await navigator.clipboard.writeText(text); ev.target.textContent = 'Copied'; } catch { ev.target.textContent = 'Select the text above to copy'; }
+});
+}
+</script>
+</body>
+</html>
