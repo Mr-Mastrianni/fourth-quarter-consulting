@@ -1,0 +1,47 @@
+# Fourth Quarter Client Portal
+
+Onboarding, client portal, learning center and admin board for Fourth Quarter Consulting.
+Next.js app, deployed on Vercel as its own project (`fourth-quarter-portal`, root directory `portal`),
+so the marketing site at the repo root is never affected.
+
+- `/start`: animated onboarding. Creates the client's file and emails them a sign-in code.
+- `/login`: passwordless sign-in (email code or link).
+- `/portal`: the client's stage, roadmap, steps needed from them, uploads, history and messages.
+- `/portal/learn`: lessons, flashcards and quizzes with saved progress.
+- `/admin`: every client by stage, plus each client's history, steps, reminders and documents.
+
+With no Supabase variables set, the app runs in **demo mode** with sample data and saves nothing.
+
+## Security
+
+- Supabase row-level security: each client can only read their own data, and can only submit their own steps and upload into their own private folder. See `supabase/migrations/0001_portal.sql`.
+- The admin role can only be granted from the Supabase SQL editor.
+- Files live in a private bucket. Admins get links that expire in 5 minutes.
+- No SSNs, dates of birth or card numbers are collected.
+- The secret key (`SUPABASE_SECRET_KEY`) is only used on the server, for the public onboarding insert.
+
+## Setup
+
+1. **Database.** In Supabase, open SQL Editor → New query, paste all of `supabase/migrations/0001_portal.sql`, and click Run.
+2. **Auth URLs.** In Authentication → URL Configuration, set Site URL to the portal's address and add `https://<portal domain>/auth/confirm` to Redirect URLs.
+3. **Email template.** In Authentication → Emails → Magic Link, use:
+   ```html
+   <h2>Your Fourth Quarter sign-in</h2>
+   <p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/portal">Open my portal</a></p>
+   <p>Or enter this code: <strong>{{ .Token }}</strong></p>
+   ```
+4. **Email sending.** In Authentication → SMTP Settings, turn on custom SMTP with Resend: host `smtp.resend.com`, port `465`, user `resend`, password = your Resend API key. Supabase's built-in email only sends a few messages an hour.
+5. **Vercel environment variables** (see `.env.example`): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`, `EMAIL_FROM`, and optionally `NEXT_PUBLIC_CALENDLY_URL`.
+6. **Make yourself admin.** Invite yourself under Authentication → Users, sign in once at `/login`, then run:
+   ```sql
+   update public.profiles set role = 'admin' where email = 'you@example.com';
+   ```
+
+## Develop
+
+```bash
+cd portal
+npm install
+cp .env.example .env.local   # leave empty for demo mode
+npm run dev
+```
