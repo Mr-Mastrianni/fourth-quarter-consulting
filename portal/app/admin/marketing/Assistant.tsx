@@ -53,7 +53,7 @@ export function Assistant({ on }: { on: boolean }) {
         </div>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
           <button className="btn btn-money" disabled={pending || !on}>{pending ? 'Writing…' : '✨ Write it'}</button>
-          {!on && <span className="error">Add ANTHROPIC_API_KEY in Vercel to switch this on.</span>}
+          {!on && <span className="error">Add OPENROUTER_API_KEY in Vercel to switch this on.</span>}
           {pending && <span className="small muted">Usually 10 to 30 seconds.</span>}
         </div>
       </form>

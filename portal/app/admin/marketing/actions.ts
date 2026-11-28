@@ -20,8 +20,8 @@ export async function generate(_: AiState, f: FormData): Promise<AiState> {
   const p = Input.safeParse(Object.fromEntries(['format', 'brief', 'audience', 'variations'].map((k) => [k, f.get(k)?.toString() ?? ''])))
   if (!p.success) return { ok: false, text: p.error.issues[0]?.message ?? 'Check the brief.' }
   const d = p.data
-  if (isDemo && !process.env.ANTHROPIC_API_KEY) {
-    return { ok: true, text: `Demo mode: here is where your ${FORMATS[d.format].label.toLowerCase()} would appear.\n\nAdd ANTHROPIC_API_KEY to turn the assistant on.`, at: Date.now() }
+  if (isDemo && !process.env.OPENROUTER_API_KEY) {
+    return { ok: true, text: `Demo mode: here is where your ${FORMATS[d.format].label.toLowerCase()} would appear.\n\nAdd OPENROUTER_API_KEY to turn the assistant on.`, at: Date.now() }
   }
   const fmt = FORMATS[d.format]
   const r = await writeCopy(`Format: ${fmt.label}. ${fmt.instructions}

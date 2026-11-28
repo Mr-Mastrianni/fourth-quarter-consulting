@@ -1,8 +1,12 @@
 import 'server-only'
-import Anthropic from '@anthropic-ai/sdk'
 
-export const AI_MODEL = 'claude-opus-5-5'
-export const aiReady = () => !!process.env.ANTHROPIC_API_KEY
+/**
+ * Marketing copy through OpenRouter (https://openrouter.ai), which gives access to many models with one key.
+ * Change the model any time with OPENROUTER_MODEL (copy the model id from openrouter.ai/models).
+ */
+export const DEFAULT_MODEL = 'anthropic/claude-sonnet-4.5'
+export const aiModel = () => process.env.OPENROUTER_MODEL?.trim() || DEFAULT_MODEL
+export const aiReady = () => !!process.env.OPENROUTER_API_KEY
 
 const SYSTEM = `You are the in-house marketing writer for Fourth Quarter Consulting, a credit restoration, business credit and funding-readiness firm in Sacramento, California. Founder-led, warm, direct, confident. The brand voice is "fourth quarter": game-time focus, finishing strong, building generational wealth.
 
@@ -21,30 +25,41 @@ Return only the finished copy, ready to paste, with simple labels (like "Subject
 
 export type AiResult = { ok: true; text: string } | { ok: false; error: string }
 
-let client: Anthropic | null = null
+type ORResponse = {
+  choices?: { message?: { content?: string | null }; finish_reason?: string }[]
+  error?: { message?: string; code?: number }
+}
 
 export async function writeCopy(brief: string): Promise<AiResult> {
-  if (!aiReady()) return { ok: false, error: 'The AI assistant is not switched on yet. Add ANTHROPIC_API_KEY in Vercel, then redeploy.' }
-  client ??= new Anthropic()
+  const key = process.env.OPENROUTER_API_KEY
+  if (!key) return { ok: false, error: 'The AI assistant is not switched on yet. Add OPENROUTER_API_KEY in Vercel, then redeploy.' }
   try {
-    const res = await client.beta.messages.create({
-      model: AI_MODEL,
-      max_tokens: 16000,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      output_config: { effort: 'medium' },
-      system: SYSTEM,
-      messages: [{ role: 'user', content: brief }],
+    const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${key}`,
+        'Content-Type': 'application/json',
+        'HTTP-Referer': process.env.NEXT_PUBLIC_SITE_URL ?? 'https://portal.fourthquarterconsulting.net',
+        'X-Title': 'Fourth Quarter Portal',
+      },
+      body: JSON.stringify({
+        model: aiModel(),
+        max_tokens: 4000,
+        messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: brief }],
+      }),
+      signal: AbortSignal.timeout(120_000),
     })
-    if (res.stop_reason === 'refusal') return { ok: false, error: 'The assistant declined that request. Try rewording the brief.' }
-    const text = res.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('\n').trim()
-    if (!text) return { ok: false, error: 'The assistant returned nothing. Try again.' }
-    return { ok: true, text: res.stop_reason === 'max_tokens' ? `${text}\n\n[Cut off: ask for a shorter version.]` : text }
-  } catch (e) {
-    if (e instanceof Anthropic.AuthenticationError) return { ok: false, error: 'The Claude API key was rejected. Check ANTHROPIC_API_KEY in Vercel.' }
-    if (e instanceof Anthropic.RateLimitError) return { ok: false, error: 'Too many requests right now. Wait a minute and try again.' }
-    if (e instanceof Anthropic.BadRequestError) return { ok: false, error: 'The request was not accepted. Check that the Claude account has credit, then try again.' }
-    if (e instanceof Anthropic.APIError) return { ok: false, error: `Claude is having trouble (${e.status ?? 'network'}). Try again shortly.` }
-    return { ok: false, error: 'Could not reach Claude. Try again shortly.' }
+    const data = (await res.json().catch(() => ({}))) as ORResponse
+    if (res.status === 401) return { ok: false, error: 'The OpenRouter key was rejected. Check OPENROUTER_API_KEY in Vercel.' }
+    if (res.status === 402) return { ok: false, error: 'Your OpenRouter account is out of credit. Add credit at openrouter.ai/credits.' }
+    if (res.status === 429) return { ok: false, error: 'Too many requests right now. Wait a minute and try again.' }
+    if (res.status === 400 || res.status === 404) return { ok: false, error: `OpenRouter did not accept the request (model "${aiModel()}"). Check OPENROUTER_MODEL.` }
+    if (!res.ok || data.error) return { ok: false, error: `The AI service is having trouble (${res.status}). Try again shortly.` }
+    const choice = data.choices?.[0]
+    const text = choice?.message?.content?.trim()
+    if (!text) return { ok: false, error: 'The assistant returned nothing. Try rewording the brief.' }
+    return { ok: true, text: choice?.finish_reason === 'length' ? `${text}\n\n[Cut off: ask for a shorter version.]` : text }
+  } catch {
+    return { ok: false, error: 'Could not reach the AI service. Try again shortly.' }
   }
 }

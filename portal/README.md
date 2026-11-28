@@ -31,7 +31,7 @@ With no Supabase variables set, the app runs in **demo mode** with sample data a
    <p>Or enter this code: <strong>{{ .Token }}</strong></p>
    ```
 4. **Email sending.** In Authentication → SMTP Settings, turn on custom SMTP with Resend: host `smtp.resend.com`, port `465`, user `resend`, password = your Resend API key. Supabase's built-in email only sends a few messages an hour.
-5. **Vercel environment variables** (see `.env.example`): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`, `EMAIL_FROM`, and optionally `NEXT_PUBLIC_CALENDLY_URL`.
+5. **Vercel environment variables** (see `.env.example`): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`, `EMAIL_FROM`, and optionally `NEXT_PUBLIC_CALENDLY_URL`, `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` (marketing assistant).
 6. **Make yourself admin.** Invite yourself under Authentication → Users, sign in once at `/login`, then run:
    ```sql
    update public.profiles set role = 'admin' where email = 'you@example.com';
