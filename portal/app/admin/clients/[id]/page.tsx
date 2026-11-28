@@ -28,7 +28,7 @@ export default async function ClientDetail({ params }: { params: Promise<{ id: s
     <>
       <section className="hero dark" style={{ paddingBottom: 28 }}>
         <div className="wrap">
-          <Link href="/admin" className="small" style={{ color: '#b8c8e2' }}>← All clients</Link>
+          <Link href="/admin/clients" className="small" style={{ color: '#b8c8e2' }}>← All clients</Link>
           <div className="detail-head">
             <div>
               <h1 className="big h2" style={{ margin: '10px 0 6px' }}><LiquidText text={c.full_name} /></h1>

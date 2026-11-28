@@ -1,95 +1,112 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { LiquidText } from '@/components/LiquidText'
-import { listClientSummaries, type ClientSummary } from '@/lib/data'
-import { STAGES } from '@/lib/stages'
+import { fmtDate } from '@/components/Timeline'
+import { listClientSummaries } from '@/lib/data'
+import { LEAD_SOURCES, leadStatusName, listLeads, type Lead } from '@/lib/leads'
+import { stageName } from '@/lib/stages'
+import { Hero, SetupNotice, Stat } from './_components/ui'
 
-export const metadata: Metadata = { title: 'Clients' }
+export const metadata: Metadata = { title: 'Today' }
 
-const daysAgo = (iso: string | null) => (iso ? Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000) : null)
+const day = 86_400_000
+const iso = (offset = 0) => new Date(Date.now() + offset * day).toISOString().slice(0, 10)
+const daysSince = (s: string | null) => (s ? Math.floor((Date.now() - new Date(s).getTime()) / day) : 0)
 
-export default async function AdminHome({ searchParams }: { searchParams: Promise<{ q?: string; show?: string }> }) {
-  const { q = '', show = 'active' } = await searchParams
-  const all = await listClientSummaries()
-  const needle = q.trim().toLowerCase()
-  const clients = all.filter((c) =>
-    (show === 'all' || c.status === show) &&
-    (!needle || [c.full_name, c.email, c.business_name ?? ''].some((s) => s.toLowerCase().includes(needle))),
-  )
-  const active = all.filter((c) => c.status === 'active')
-  const overdue = active.reduce((n, c) => n + c.overdue, 0)
-  const review = active.reduce((n, c) => n + c.awaitingReview, 0)
-  const quiet = active.filter((c) => (daysAgo(c.lastActivity ?? c.created_at) ?? 0) >= 14).length
-  const newThisWeek = all.filter((c) => (daysAgo(c.created_at) ?? 99) <= 7).length
+export default async function Today() {
+  const [{ ready, leads }, clients] = await Promise.all([listLeads(), listClientSummaries()])
+  const open = leads.filter((l) => !['won', 'lost'].includes(l.status))
+  const dueNow = open.filter((l) => l.next_follow_up && l.next_follow_up <= iso()).sort((a, b) => a.next_follow_up!.localeCompare(b.next_follow_up!))
+  const soon = open.filter((l) => l.next_follow_up && l.next_follow_up > iso() && l.next_follow_up <= iso(7)).sort((a, b) => a.next_follow_up!.localeCompare(b.next_follow_up!))
+  const fresh = open.filter((l) => l.status === 'new').sort((a, b) => b.created_at.localeCompare(a.created_at))
+  const untouched = fresh.filter((l) => !l.next_follow_up && daysSince(l.created_at) >= 1)
+  const active = clients.filter((c) => c.status === 'active')
+  const review = active.filter((c) => c.awaitingReview > 0)
+  const overdue = active.filter((c) => c.overdue > 0)
+  const quiet = active.filter((c) => daysSince(c.lastActivity ?? c.created_at) >= 14)
+  const newClients = clients.filter((c) => daysSince(c.created_at) <= 7)
+  const hour = new Date().toLocaleString('en-US', { hour: 'numeric', hour12: false, timeZone: 'America/Los_Angeles' })
+  const greet = +hour < 12 ? 'Good morning.' : +hour < 17 ? 'Good afternoon.' : 'Good evening.'
+  const nothing = !dueNow.length && !fresh.length && !review.length && !overdue.length && !quiet.length
 
   return (
     <>
-      <section className="hero dark" style={{ paddingBottom: 30 }}>
-        <div className="wrap">
-          <span className="eyebrow">Admin</span>
-          <h1 className="big h1"><LiquidText text="The Game Board." /></h1>
-          <div className="hero-stats">
-            <Stat n={active.length} label="active clients" />
-            <Stat n={review} label="waiting on your review" tone={review ? 'gold' : undefined} />
-            <Stat n={overdue} label="overdue steps" tone={overdue ? 'red' : undefined} />
-            <Stat n={quiet} label="quiet for 14+ days" tone={quiet ? 'gold' : undefined} />
-            <Stat n={newThisWeek} label="new this week" />
-          </div>
+      <Hero eyebrow="Today" title={greet}>
+        <div className="hero-stats">
+          <Stat n={dueNow.length} label="follow-ups due" tone={dueNow.length ? 'gold' : undefined} href="#follow" />
+          <Stat n={fresh.length} label="new leads to contact" tone={fresh.length ? 'green' : undefined} href="#new" />
+          <Stat n={review.reduce((n, c) => n + c.awaitingReview, 0)} label="client uploads to review" tone={review.length ? 'gold' : undefined} href="#review" />
+          <Stat n={overdue.reduce((n, c) => n + c.overdue, 0)} label="overdue client steps" tone={overdue.length ? 'red' : undefined} href="#overdue" />
+          <Stat n={newClients.length} label="new clients this week" />
         </div>
-      </section>
-      <div className="wrap page">
-        <form className="board-filter" role="search">
-          <input className="input" name="q" defaultValue={q} placeholder="Search name, email or business" aria-label="Search clients" />
-          <select className="input" name="show" defaultValue={show} aria-label="Status">
-            <option value="active">Active</option><option value="paused">Paused</option><option value="completed">Completed</option><option value="all">All</option>
-          </select>
-          <button className="btn btn-book btn-sm">Filter</button>
-        </form>
+        <div className="quick-links">
+          <Link className="btn btn-money btn-sm" href="/admin/leads">+ Add a lead</Link>
+          <Link className="btn btn-ghost btn-sm" href="/admin/marketing">✨ Write a post</Link>
+          <Link className="btn btn-ghost btn-sm" href="/admin/campaigns">📣 Send an email blast</Link>
+        </div>
+      </Hero>
 
-        <div className="board" aria-label="Clients by stage">
-          {STAGES.map((s) => {
-            const col = clients.filter((c) => c.stage === s.id)
-            return (
-              <section key={s.id} className="col">
-                <header className="col-head">
-                  <span className="col-n">{s.id + 1}</span>
-                  <strong>{s.name}</strong>
-                  <span className="pill">{col.length}</span>
-                </header>
-                <div className="col-body">
-                  {col.length ? col.map((c) => <ClientCard key={c.id} c={c} />) : <p className="col-empty">No one here</p>}
-                </div>
-              </section>
-            )
-          })}
+      <div className="wrap page">
+        {!ready && <div style={{ marginBottom: 20 }}><SetupNotice /></div>}
+        {nothing && ready && <div className="panel note-card" style={{ marginBottom: 20 }}><strong>All clear.</strong> Nothing is waiting on you. A good day to add leads or send a campaign.</div>}
+
+        <div className="grid today-grid">
+          {ready && (
+            <Panel id="follow" title="Follow up now" count={dueNow.length} hot={dueNow.length > 0} empty="No follow-ups due. Nice.">
+              {dueNow.map((l) => <LeadRow key={l.id} l={l} note={l.next_follow_up! < iso() ? `Overdue since ${fmtDate(l.next_follow_up!)}` : 'Due today'} hot={l.next_follow_up! < iso()} />)}
+            </Panel>
+          )}
+          {ready && (
+            <Panel id="new" title="New leads" count={fresh.length} empty="No new leads. Share your referral links or post on social.">
+              {fresh.slice(0, 8).map((l) => <LeadRow key={l.id} l={l} note={`${LEAD_SOURCES[l.source]} · ${daysSince(l.created_at) === 0 ? 'today' : `${daysSince(l.created_at)}d ago`}`} hot={untouched.includes(l)} />)}
+              {fresh.length > 8 && <li><Link href="/admin/leads" className="link">See all {fresh.length}</Link></li>}
+            </Panel>
+          )}
+          <Panel id="review" title="Waiting on your review" count={review.length} hot={review.length > 0} empty="No uploads waiting.">
+            {review.map((c) => <ClientRow key={c.id} id={c.id} name={c.full_name} note={`${c.awaitingReview} item${c.awaitingReview > 1 ? 's' : ''} submitted · ${stageName(c.stage)}`} />)}
+          </Panel>
+          <Panel id="overdue" title="Overdue client steps" count={overdue.length} empty="Everyone is on schedule.">
+            {overdue.map((c) => <ClientRow key={c.id} id={c.id} name={c.full_name} note={`${c.overdue} overdue · send a reminder`} hot />)}
+          </Panel>
+          <Panel id="quiet" title="Gone quiet (14+ days)" count={quiet.length} empty="Everyone has heard from you recently.">
+            {quiet.map((c) => <ClientRow key={c.id} id={c.id} name={c.full_name} note={`Last touch ${daysSince(c.lastActivity ?? c.created_at)} days ago`} />)}
+          </Panel>
+          {ready && (
+            <Panel id="soon" title="Coming up this week" count={soon.length} empty="No follow-ups scheduled for the next 7 days.">
+              {soon.map((l) => <LeadRow key={l.id} l={l} note={`${fmtDate(l.next_follow_up!)} · ${leadStatusName(l.status)}`} />)}
+            </Panel>
+          )}
         </div>
       </div>
     </>
   )
 }
 
-function ClientCard({ c }: { c: ClientSummary }) {
-  const quiet = daysAgo(c.lastActivity ?? c.created_at) ?? 0
+function Panel({ id, title, count, hot, empty, children }: { id: string; title: string; count: number; hot?: boolean; empty: string; children: React.ReactNode }) {
   return (
-    <Link href={`/admin/clients/${c.id}`} className={`ccard ${c.overdue ? 'hot' : ''}`}>
-      <strong>{c.full_name}</strong>
-      {c.business_name && <span className="small muted">{c.business_name}</span>}
-      <span className="ccard-pills">
-        {c.awaitingReview > 0 && <span className="pill gold">{c.awaitingReview} to review</span>}
-        {c.overdue > 0 && <span className="pill red">{c.overdue} overdue</span>}
-        {c.openClientTasks > 0 && <span className="pill">{c.openClientTasks} open</span>}
-        {quiet >= 14 && <span className="pill red">Quiet {quiet}d</span>}
-      </span>
-      <span className="small muted">Last touch {quiet === 0 ? 'today' : `${quiet}d ago`}</span>
-    </Link>
+    <section id={id} className={`panel ${hot ? 'review-panel' : ''}`}>
+      <div className="panel-head"><h2>{title}</h2><span className="pill">{count}</span></div>
+      {count ? <ul className="arows">{children}</ul> : <p className="empty">{empty}</p>}
+    </section>
   )
 }
 
-function Stat({ n, label, tone }: { n: number; label: string; tone?: 'red' | 'gold' }) {
+function LeadRow({ l, note, hot }: { l: Lead; note: string; hot?: boolean }) {
   return (
-    <div className={`stat ${tone ? `stat-${tone}` : ''}`}>
-      <span className="stat-n">{n}</span>
-      <span className="small">{label}</span>
-    </div>
+    <li className={hot ? 'hot' : ''}>
+      <span><Link href={`/admin/leads/${l.id}`}><strong>{l.full_name}</strong></Link><br /><span className="small muted">{note}</span></span>
+      <span className="arow-actions">
+        {l.phone && <a className="btn btn-ghost btn-sm" href={`tel:${l.phone}`}>Call</a>}
+        {l.email && <a className="btn btn-ghost btn-sm" href={`mailto:${l.email}`}>Email</a>}
+      </span>
+    </li>
+  )
+}
+
+function ClientRow({ id, name, note, hot }: { id: string; name: string; note: string; hot?: boolean }) {
+  return (
+    <li className={hot ? 'hot' : ''}>
+      <span><strong>{name}</strong><br /><span className="small muted">{note}</span></span>
+      <Link className="btn btn-ghost btn-sm" href={`/admin/clients/${id}`}>Open</Link>
+    </li>
   )
 }

@@ -27,6 +27,7 @@ export const DEMO_CLIENTS: Client[] = [
     funding_goal: '$25K – $100K',
     timeline: 'Within 6 months',
     challenge: 'Two old collections and high card balances.',
+    referral_code: 'jordan24',
     stage: 3,
     created_at: ago(48),
     updated_at: ago(1),

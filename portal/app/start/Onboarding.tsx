@@ -52,10 +52,10 @@ const ICONS: Record<string, React.ReactNode> = {
   book: <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7" />,
 }
 
-export function Onboarding({ calendlyUrl, missing }: { calendlyUrl: string; missing?: boolean }) {
+export function Onboarding({ calendlyUrl, missing, referral, initialEmail }: { calendlyUrl: string; missing?: boolean; referral?: string; initialEmail?: string }) {
   const [i, setI] = useState(0)
   const [dir, setDir] = useState(1)
-  const [a, setA] = useState<Answers>(EMPTY)
+  const [a, setA] = useState<Answers>(() => ({ ...EMPTY, email: initialEmail ?? EMPTY.email }))
   const [err, setErr] = useState<string | null>(null)
   const [demo, setDemo] = useState(false)
   const [pending, start] = useTransition()
@@ -99,7 +99,7 @@ export function Onboarding({ calendlyUrl, missing }: { calendlyUrl: string; miss
   }
 
   const submit = () => start(async () => {
-    const res = await submitOnboarding(a)
+    const res = await submitOnboarding(a, referral)
     if (!res.ok) {
       setErr(res.error)
       const back = STEPS.findIndex((s) => fieldStep[res.field ?? ''] === s.id)

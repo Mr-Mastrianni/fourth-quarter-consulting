@@ -1,5 +1,6 @@
 import { TopBar } from '@/components/TopBar'
 import { requireAdmin } from '@/lib/auth'
+import { AdminNav } from './_components/AdminNav'
 import '../portal/portal.css'
 import './admin.css'
 
@@ -9,7 +10,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   await requireAdmin()
   return (
     <>
-      <TopBar links={[{ href: '/admin', label: 'Clients' }, { href: '/start', label: 'Onboarding' }]} />
+      <TopBar links={[{ href: '/start', label: 'Onboarding' }, { href: '/portal', label: 'Client view' }]} />
+      <AdminNav />
       <main>{children}</main>
     </>
   )

@@ -15,14 +15,14 @@ const text = (max: number) => z.string().trim().max(max)
 const fail = (message: string): ActionState => ({ ok: false, message })
 const done = (clientId: string, message: string): ActionState => {
   revalidatePath(`/admin/clients/${clientId}`)
-  revalidatePath('/admin')
+  revalidatePath('/admin', 'layout')
   return { ok: true, message, at: Date.now() }
 }
 const field = (f: FormData, k: string) => f.get(k)?.toString() ?? ''
 
 async function ctx() {
   const viewer = await requireAdmin()
-  return { viewer, supabase: await createClient(), author: viewer.name ?? 'Fourth Quarter Team' }
+  return { viewer, supabase: isDemo ? (null as never) : await createClient(), author: viewer.name ?? 'Fourth Quarter Team' }
 }
 
 async function clientEmail(supabase: Awaited<ReturnType<typeof createClient>>, clientId: string) {

@@ -9,7 +9,7 @@ export type OnboardResult = { ok: true; demo?: boolean } | { ok: false; error: s
 
 const addDays = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10)
 
-export async function submitOnboarding(input: unknown): Promise<OnboardResult> {
+export async function submitOnboarding(input: unknown, referral?: unknown): Promise<OnboardResult> {
   const parsed = IntakeSchema.safeParse(input)
   if (!parsed.success) {
     const issue = parsed.error.issues[0]
@@ -41,6 +41,7 @@ export async function submitOnboarding(input: unknown): Promise<OnboardResult> {
       .select('id')
       .single()
     if (error || !client) return { ok: false, error: 'We could not save your answers. Please try again in a minute.' }
+    await linkLeadAndReferral(admin, client.id, d.email, d.full_name, d.phone, d.business_name, referral)
 
     await admin.from('tasks').insert(
       starterTasks(d, CALENDLY_URL).map((t) => ({
@@ -70,4 +71,35 @@ export async function submitOnboarding(input: unknown): Promise<OnboardResult> {
   })
   if (error && error.status !== 429) return { ok: false, error: 'Your answers are saved, but we could not send your sign-in email. Try signing in from the login page.' }
   return { ok: true }
+}
+
+/**
+ * Connects a new client to the sales pipeline: credits the client who referred them,
+ * and marks their lead as Won (or records one). Best effort: onboarding never fails because of it.
+ */
+async function linkLeadAndReferral(
+  admin: ReturnType<typeof createAdminClient>, clientId: string, email: string, name: string, phone: string, business: string, referral: unknown,
+) {
+  try {
+    let referredBy: string | null = null
+    if (typeof referral === 'string' && /^[a-z0-9]{4,16}$/.test(referral)) {
+      const { data } = await admin.from('clients').select('id').eq('referral_code', referral).neq('id', clientId).maybeSingle()
+      referredBy = data?.id ?? null
+    }
+    const { data: lead } = await admin.from('leads').select('id, source, referred_by').eq('email', email).maybeSingle()
+    const source = lead?.source ?? (referredBy ? 'referral' : 'website')
+    referredBy ??= lead?.referred_by ?? null
+    await admin.from('clients').update({ source, referred_by: referredBy }).eq('id', clientId)
+    if (lead) {
+      await admin.from('leads').update({ status: 'won', client_id: clientId }).eq('id', lead.id)
+      await admin.from('lead_activities').insert({ lead_id: lead.id, kind: 'status', title: 'Finished onboarding: now a client', author_name: 'Portal' })
+    } else {
+      await admin.from('leads').insert({ full_name: name, email, phone: phone || null, business_name: business || null, source, referred_by: referredBy, status: 'won', client_id: clientId })
+    }
+    if (referredBy) {
+      await admin.from('activities').insert({ client_id: referredBy, kind: 'milestone', title: `${name.split(' ')[0]} joined from your referral`, body: 'Thank you for sending them our way.', author_name: 'Portal' })
+    }
+  } catch {
+    // The command-center tables may not exist yet. The client record is already saved.
+  }
 }

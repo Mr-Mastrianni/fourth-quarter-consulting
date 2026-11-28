@@ -1,0 +1,72 @@
+import type { Metadata } from 'next'
+import { ActionForm } from '@/components/ActionForm'
+import { aiReady, AI_MODEL } from '@/lib/ai'
+import { CALENDLY_URL, isDemo, SITE_URL } from '@/lib/config'
+import { emailReady } from '@/lib/email'
+import { getSettings, listLeads } from '@/lib/leads'
+import { CopyButton } from '../_components/CopyButton'
+import { Hero, SetupNotice } from '../_components/ui'
+import { saveSettings } from './actions'
+
+export const metadata: Metadata = { title: 'Settings' }
+
+export default async function SettingsPage() {
+  const [s, { ready }] = await Promise.all([getSettings(), listLeads()])
+  const checks = [
+    { name: 'Database (Supabase)', on: !isDemo, fix: 'Add the Supabase URL and publishable key in Vercel.' },
+    { name: 'Command-center tables', on: ready, fix: 'Run portal-command-center.sql in the Supabase SQL Editor.' },
+    { name: 'Server key for onboarding and the website form', on: !!(process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY), fix: 'Add SUPABASE_SECRET_KEY in Vercel as Sensitive.' },
+    { name: 'Email sending (Resend)', on: emailReady(), fix: 'Add RESEND_API_KEY and EMAIL_FROM in Vercel.' },
+    { name: `Marketing assistant (Claude, ${AI_MODEL})`, on: aiReady(), fix: 'Add ANTHROPIC_API_KEY in Vercel as Sensitive, then redeploy.' },
+    { name: 'Booking link (Calendly)', on: !!CALENDLY_URL, fix: 'Add NEXT_PUBLIC_CALENDLY_URL in Vercel.' },
+  ]
+  const snippet = `<form action="${SITE_URL}/api/leads" method="post">
+  <input name="name" placeholder="Your name" required>
+  <input name="email" type="email" placeholder="Email" required>
+  <input name="phone" type="tel" placeholder="Phone (optional)">
+  <select name="interest">
+    <option>Personal credit</option><option>Business credit</option><option>Funding</option>
+  </select>
+  <textarea name="message" placeholder="What are you working on?"></textarea>
+  <label><input type="checkbox" name="consent"> Send me credit tips and offers by email. Unsubscribe anytime.</label>
+  <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+  <button>Get my free consultation</button>
+</form>`
+
+  return (
+    <>
+      <Hero eyebrow="Settings" title="Under the hood." />
+      <div className="wrap page grid g2">
+        <section className="panel">
+          <h2>Connections</h2>
+          <ul className="plain">
+            {checks.map((c) => (
+              <li key={c.name}>
+                <span><strong>{c.name}</strong>{!c.on && <><br /><span className="small muted">{c.fix}</span></>}</span>
+                <span className={`pill ${c.on ? 'green' : 'gold'}`}>{c.on ? '✓ On' : 'Needs setup'}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="panel">
+          <h2>Email footer</h2>
+          {!ready && !isDemo ? <SetupNotice /> : (
+            <ActionForm action={saveSettings} submit="Save" reset={false}>
+              <p className="small muted" style={{ margin: 0 }}>The law (CAN-SPAM) requires a real postal address on every marketing email. This shows at the bottom of each campaign.</p>
+              <label className="field">Business name<input className="input" name="business_name" defaultValue={s.business_name} required maxLength={160} /></label>
+              <label className="field">Mailing address<input className="input" name="mailing_address" defaultValue={s.mailing_address ?? ''} required maxLength={300} /></label>
+              <label className="field">Replies go to<input className="input" name="reply_to" type="email" defaultValue={s.reply_to ?? ''} maxLength={200} /></label>
+            </ActionForm>
+          )}
+        </section>
+
+        <section className="panel" id="form" style={{ gridColumn: '1 / -1' }}>
+          <div className="panel-head"><h2>Website lead form</h2><CopyButton text={snippet} label="Copy code" /></div>
+          <p className="small muted">Paste this on any page of fourthquarterconsulting.net (or ask me to wire it into the contact section). Every submission lands on your Leads board as New with a follow-up for today. After sending, visitors return to your site with <code>?thanks=1</code>.</p>
+          <pre className="code">{snippet}</pre>
+        </section>
+      </div>
+    </>
+  )
+}

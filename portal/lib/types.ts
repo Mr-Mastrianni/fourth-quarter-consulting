@@ -15,6 +15,7 @@ export type Client = {
   challenge: string | null
   stage: number
   status: 'active' | 'paused' | 'completed'
+  referral_code?: string | null
   created_at: string
   updated_at: string
 }

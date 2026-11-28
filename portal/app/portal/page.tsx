@@ -4,7 +4,7 @@ import { LiquidText } from '@/components/LiquidText'
 import { Roadmap } from '@/components/Roadmap'
 import { fmtDue, Timeline } from '@/components/Timeline'
 import { requireClient } from '@/lib/auth'
-import { CALENDLY_URL } from '@/lib/config'
+import { CALENDLY_URL, SITE_URL } from '@/lib/config'
 import { getPortalData, isOverdue } from '@/lib/data'
 import { MODULES, PASS_SCORE } from '@/lib/learning'
 import { LAST_STAGE, STAGES } from '@/lib/stages'
@@ -91,6 +91,14 @@ export default async function PortalHome() {
                 <h2 style={{ marginBottom: 6 }}>{suggested.title}</h2>
                 <p className="muted">{suggested.blurb}</p>
                 <Link className="btn btn-money btn-sm" href={`/portal/learn/${suggested.id}`}>Start learning</Link>
+              </section>
+            )}
+
+            {client.referral_code && (
+              <section className="panel">
+                <h2>Bring a teammate</h2>
+                <p className="small muted">Know someone who wants better credit or funding? Send them your link. You will see a note here when they join.</p>
+                <input className="input" readOnly value={`${SITE_URL}/start?ref=${client.referral_code}`} aria-label="Your referral link" />
               </section>
             )}
           </div>
