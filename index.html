@@ -311,6 +311,7 @@ footer a{color:#c8d5ea}
       <h2 class="big h2 split money" data-split>Let's get you booked.</h2>
       <p class="lead">Ready to secure your strategy? Reach out today to schedule your consultation.</p>
     </div>
+    <div id="cal" hidden style="margin-top:36px;background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 30px 60px rgba(11,35,80,.15)"><div class="calendly-inline-widget" style="min-width:300px;height:720px"></div></div>
     <div class="book-grid">
       <div class="contact">
         <h3>Get in touch</h3>
@@ -434,6 +435,16 @@ const loop = () => {
   requestAnimationFrame(loop);
 };
 if (!reduce) requestAnimationFrame(loop);
+
+// online calendar: paste the Calendly link between the quotes to turn it on
+const CALENDLY_URL = '';
+if (CALENDLY_URL) {
+  const cal = document.getElementById('cal');
+  cal.hidden = false;
+  cal.firstElementChild.dataset.url = CALENDLY_URL + (CALENDLY_URL.includes('?') ? '&' : '?') + 'hide_gdpr_banner=1&primary_color=2563c9';
+  const sc = document.createElement('script'); sc.src = 'https://assets.calendly.com/assets/external/widget.js'; sc.async = true; document.body.appendChild(sc);
+  document.querySelector('#form h3').textContent = 'Prefer we reach out? Send a request';
+}
 
 // booking form: build the request, open the email app, show it on screen too
 const form = document.getElementById('form'), done = document.getElementById('done'), err = document.getElementById('err');
