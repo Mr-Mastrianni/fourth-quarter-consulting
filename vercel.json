@@ -3,5 +3,47 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "mkdir -p dist && cp index.html dist/",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/admin",
+      "destination": "https://portal.fourthquarterconsulting.net/admin",
+      "permanent": false
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "https://portal.fourthquarterconsulting.net/admin/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/login",
+      "destination": "https://portal.fourthquarterconsulting.net/login",
+      "permanent": false
+    },
+    {
+      "source": "/signin",
+      "destination": "https://portal.fourthquarterconsulting.net/login",
+      "permanent": false
+    },
+    {
+      "source": "/portal",
+      "destination": "https://portal.fourthquarterconsulting.net/portal",
+      "permanent": false
+    },
+    {
+      "source": "/portal/:path*",
+      "destination": "https://portal.fourthquarterconsulting.net/portal/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/start",
+      "destination": "https://portal.fourthquarterconsulting.net/start",
+      "permanent": false
+    },
+    {
+      "source": "/unsubscribe",
+      "destination": "https://portal.fourthquarterconsulting.net/unsubscribe",
+      "permanent": false
+    }
+  ]
 }
