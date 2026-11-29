@@ -8,6 +8,7 @@ import { CopyButton } from '../_components/CopyButton'
 import { Hero, SetupNotice } from '../_components/ui'
 import { addAdmin, listAdmins, removeAdmin, saveSettings } from './actions'
 import { requireAdmin } from '@/lib/auth'
+import { SignInLink } from './SignInLink'
 
 export const metadata: Metadata = { title: 'Settings' }
 
@@ -80,6 +81,10 @@ export default async function SettingsPage() {
             <label className="field">Add a team member by email<input className="input" name="email" type="email" required maxLength={200} placeholder="teammate@email.com" /></label>
             <p className="small muted" style={{ margin: 0 }}>Admins can see every client and lead. If they have never signed in, they get an invite email.</p>
           </ActionForm>
+          <hr />
+          <h3 className="tpl-group">Can&apos;t get the sign-in email?</h3>
+          <p className="small muted">Make a one-time sign-in link for any teammate or client and text it to them. It skips email entirely, so email limits don&apos;t matter.</p>
+          <SignInLink />
         </section>
 
         <section className="panel" id="form" style={{ gridColumn: '1 / -1' }}>

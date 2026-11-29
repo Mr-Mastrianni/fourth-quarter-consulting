@@ -23,7 +23,7 @@ export async function sendCode(_: LoginState, form: FormData): Promise<LoginStat
     options: { shouldCreateUser: false, emailRedirectTo: `${SITE_URL}/auth/confirm?next=${encodeURIComponent(next)}` },
   })
   // Same message whether or not the email has an account, so the form never reveals who is a client.
-  if (error && error.status === 429) return { step: 'email', email, error: 'Too many tries. Please wait a minute and try again.' }
+  if (error && error.status === 429) return { step: 'code', email, info: 'We already sent you a code a moment ago. Use the newest email in your inbox (check spam), or wait a few minutes and request a new one.' }
   return { step: 'code', email, info: 'If that email has a portal, we just sent a sign-in link and a 6-digit code to it.' }
 }
 

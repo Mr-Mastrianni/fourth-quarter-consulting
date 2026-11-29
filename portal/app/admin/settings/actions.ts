@@ -79,3 +79,27 @@ export async function listAdmins(): Promise<{ id: string; email: string; full_na
   const { data } = await supabase.from('profiles').select('id, email, full_name').eq('role', 'admin').order('email')
   return data ?? []
 }
+
+export type LinkState = { ok: boolean; message: string; link?: string } | null
+
+/**
+ * Creates a one-time sign-in link for an existing account without sending any email,
+ * so it is not affected by email rate limits. Share it privately (text or in person): anyone holding it can sign in once.
+ */
+export async function makeSignInLink(_: LinkState, f: FormData): Promise<LinkState> {
+  await requireAdmin()
+  const p = AdminEmail.safeParse(f.get('email')?.toString() ?? '')
+  if (!p.success) return { ok: false, message: 'Enter a valid email.' }
+  if (isDemo) return { ok: true, message: 'Demo mode: a real link would appear here.', link: `${SITE_URL}/auth/confirm?demo=1` }
+  const admin = createAdminClient()
+  const { data, error } = await admin.auth.admin.generateLink({ type: 'magiclink', email: p.data })
+  const hash = data?.properties?.hashed_token
+  if (error || !hash) return { ok: false, message: 'No account with that email yet. Add them first (Team admins above, or they finish onboarding).' }
+  const { data: prof } = await admin.from('profiles').select('role').eq('id', data.user.id).maybeSingle()
+  const next = prof?.role === 'admin' ? '/admin' : '/portal'
+  return {
+    ok: true,
+    message: 'Copied. Send it privately; it works once and expires in about an hour.',
+    link: `${SITE_URL}/auth/confirm?token_hash=${encodeURIComponent(hash)}&type=magiclink&next=${next}`,
+  }
+}
