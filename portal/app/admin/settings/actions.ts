@@ -103,3 +103,38 @@ export async function makeSignInLink(_: LinkState, f: FormData): Promise<LinkSta
     link: `${SITE_URL}/auth/confirm?token_hash=${encodeURIComponent(hash)}&type=magiclink&next=${next}`,
   }
 }
+
+const Password = z.string().min(8, 'Use at least 8 characters').max(72, 'Use 72 characters or fewer')
+
+/** Sets a password for a teammate or client so they can sign in with email and password. */
+export async function setUserPassword(_: ActionState, f: FormData): Promise<ActionState> {
+  await requireAdmin()
+  const email = AdminEmail.safeParse(f.get('email')?.toString() ?? '')
+  const pw = Password.safeParse(f.get('password')?.toString() ?? '')
+  if (!email.success) return { ok: false, message: 'Enter a valid email.' }
+  if (!pw.success) return { ok: false, message: pw.error.issues[0]?.message ?? 'Check the password.' }
+  if (isDemo) return { ok: true, message: 'Demo mode: nothing was saved.' }
+  const admin = createAdminClient()
+  let userId: string | null = (await admin.from('profiles').select('id').eq('email', email.data).maybeSingle()).data?.id ?? null
+  for (let page = 1; page <= 10 && !userId; page++) {
+    const { data } = await admin.auth.admin.listUsers({ page, perPage: 1000 })
+    userId = data?.users.find((u) => u.email?.toLowerCase() === email.data)?.id ?? null
+    if (!data || data.users.length < 1000) break
+  }
+  if (!userId) return { ok: false, message: 'No account with that email yet. Add them as an admin above, or have the client finish onboarding first.' }
+  const { error } = await admin.auth.admin.updateUserById(userId, { password: pw.data, email_confirm: true })
+  if (error) return { ok: false, message: 'Could not set that password. Try a longer one.' }
+  return { ok: true, message: `Password set. ${email.data} can now sign in at /login with it.`, at: Date.now() }
+}
+
+/** Lets the signed-in admin change their own password. */
+export async function changeMyPassword(_: ActionState, f: FormData): Promise<ActionState> {
+  await requireAdmin()
+  const pw = Password.safeParse(f.get('password')?.toString() ?? '')
+  if (!pw.success) return { ok: false, message: pw.error.issues[0]?.message ?? 'Check the password.' }
+  if (f.get('password') !== f.get('confirm')) return { ok: false, message: 'The two passwords do not match.' }
+  if (isDemo) return { ok: true, message: 'Demo mode: nothing was saved.' }
+  const { error } = await (await createClient()).auth.updateUser({ password: pw.data })
+  if (error) return { ok: false, message: 'Could not change your password. Sign out, sign back in, and try again.' }
+  return { ok: true, message: 'Your password is saved.', at: Date.now() }
+}

@@ -21,7 +21,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <section className="ob-card" style={{ maxWidth: 520 }}>
           <span className="eyebrow">Client portal</span>
           <h1 className="big h2" style={{ marginBottom: 10 }}><LiquidText text="Welcome Back." /></h1>
-          <p className="lead">No password needed. We will email you a one-time code.</p>
+          <p className="lead">Sign in with your password, or get a one-time code by email.</p>
           <LoginForm next={safeNext(sp.next)} error={sp.error ? 'That sign-in link expired or was already used. Request a new code.' : undefined} />
           <p className="small" style={{ marginTop: 22, color: '#9fb2d0' }}>New here? <Link href="/start" style={{ color: '#fff', fontWeight: 700 }}>Start your onboarding</Link></p>
         </section>

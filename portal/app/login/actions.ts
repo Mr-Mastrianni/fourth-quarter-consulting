@@ -40,3 +40,22 @@ export async function verifyCode(_: LoginState, form: FormData): Promise<LoginSt
   await supabase.rpc('claim_client')
   redirect(await landingFor(supabase, next))
 }
+
+export type PasswordState = { error?: string; email?: string } | null
+
+export async function signInWithPassword(_: PasswordState, form: FormData): Promise<PasswordState> {
+  const email = Email.safeParse(form.get('email'))
+  const password = form.get('password')?.toString() ?? ''
+  const next = safeNext(form.get('next')?.toString())
+  if (!email.success) return { error: 'Please enter a valid email.' }
+  if (!password) return { email: email.data, error: 'Enter your password.' }
+  if (isDemo) redirect(next)
+  const supabase = await createClient()
+  const { error } = await supabase.auth.signInWithPassword({ email: email.data, password })
+  if (error) {
+    if (error.status === 429) return { email: email.data, error: 'Too many tries. Wait a few minutes, then try again.' }
+    return { email: email.data, error: 'That email and password do not match. No password yet? Use "Email me a code" below, or ask your consultant to set one.' }
+  }
+  await supabase.rpc('claim_client')
+  redirect(await landingFor(supabase, next))
+}

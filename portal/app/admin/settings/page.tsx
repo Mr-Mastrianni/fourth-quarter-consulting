@@ -6,7 +6,7 @@ import { emailReady } from '@/lib/email'
 import { getSettings, listLeads } from '@/lib/leads'
 import { CopyButton } from '../_components/CopyButton'
 import { Hero, SetupNotice } from '../_components/ui'
-import { addAdmin, listAdmins, removeAdmin, saveSettings } from './actions'
+import { addAdmin, changeMyPassword, listAdmins, removeAdmin, saveSettings, setUserPassword } from './actions'
 import { requireAdmin } from '@/lib/auth'
 import { SignInLink } from './SignInLink'
 
@@ -85,6 +85,19 @@ export default async function SettingsPage() {
           <h3 className="tpl-group">Can&apos;t get the sign-in email?</h3>
           <p className="small muted">Make a one-time sign-in link for any teammate or client and text it to them. It skips email entirely, so email limits don&apos;t matter.</p>
           <SignInLink />
+          <hr />
+          <h3 className="tpl-group">Set someone&apos;s password</h3>
+          <p className="small muted">Give a teammate or client a password so they can sign in with email and password. Tell them the password privately (in person or by phone).</p>
+          <ActionForm action={setUserPassword} submit="Set password">
+            <label className="field">Their email<input className="input" name="email" type="email" required maxLength={200} /></label>
+            <label className="field">New password (8 or more characters)<input className="input" name="password" type="text" required minLength={8} maxLength={72} autoComplete="off" /></label>
+          </ActionForm>
+          <hr />
+          <h3 className="tpl-group">Change your own password</h3>
+          <ActionForm action={changeMyPassword} submit="Save my password">
+            <label className="field">New password<input className="input" name="password" type="password" required minLength={8} maxLength={72} autoComplete="new-password" /></label>
+            <label className="field">Type it again<input className="input" name="confirm" type="password" required minLength={8} maxLength={72} autoComplete="new-password" /></label>
+          </ActionForm>
         </section>
 
         <section className="panel" id="form" style={{ gridColumn: '1 / -1' }}>
