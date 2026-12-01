@@ -6,6 +6,7 @@ import { useEffect, useRef } from 'react'
 
 const LINKS = [
   { href: '/admin', label: 'Today', icon: '⚡' },
+  { href: '/admin/assistant', label: 'Assistant', icon: '🤖' },
   { href: '/admin/leads', label: 'Leads', icon: '🎯' },
   { href: '/admin/clients', label: 'Clients', icon: '🏈' },
   { href: '/admin/curricula', label: 'Curricula', icon: '📚' },

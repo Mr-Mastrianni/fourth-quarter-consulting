@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { ActionForm } from '@/components/ActionForm'
 import { aiModel, aiReady } from '@/lib/ai'
+import { agentModel } from '@/lib/agent/run'
+import { websiteReady, websiteWhere } from '@/lib/agent/website'
 import { CALENDLY_URL, isDemo, SITE_URL } from '@/lib/config'
 import { emailReady } from '@/lib/email'
 import { getSettings, listLeads } from '@/lib/leads'
@@ -20,6 +22,8 @@ export default async function SettingsPage() {
     { name: 'Server key for onboarding and the website form', on: !!(process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY), fix: 'Add SUPABASE_SECRET_KEY in Vercel as Sensitive.' },
     { name: 'Email sending (Resend)', on: emailReady(), fix: 'Add RESEND_API_KEY and EMAIL_FROM in Vercel.' },
     { name: `Marketing assistant (OpenRouter, ${aiModel()})`, on: aiReady(), fix: 'Add OPENROUTER_API_KEY in Vercel as Sensitive, then redeploy. Optional: OPENROUTER_MODEL to pick a different model.' },
+    { name: `Admin assistant (OpenRouter, ${agentModel()})`, on: aiReady(), fix: 'Uses the same OPENROUTER_API_KEY. Optional: OPENROUTER_AGENT_MODEL to pick a different model. Run 0004_assistant.sql in Supabase for Undo and Approve.' },
+    { name: 'Assistant can edit the website (GitHub)', on: websiteReady(), fix: `Create a GitHub fine-grained token for the fourth-quarter-consulting repo with Contents: Read and write, and add it in Vercel as GITHUB_TOKEN (Sensitive). Edits are committed to ${websiteWhere()}.` },
     { name: 'Booking link (Calendly)', on: !!CALENDLY_URL, fix: 'Add NEXT_PUBLIC_CALENDLY_URL in Vercel.' },
   ]
   const snippet = `<form action="${SITE_URL}/api/leads" method="post">

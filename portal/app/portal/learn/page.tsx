@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: 'Learn' }
 
 export default async function LearnPage() {
   const { client } = await requireClient()
-  const progress = await getLearning()
+  const progress = await getLearning(client)
   const passed = MODULES.filter((m) => (progress.find((p) => p.module_id === m.id)?.quiz_best ?? 0) >= PASS_SCORE).length
   const pct = Math.round((passed / MODULES.length) * 100)
 

@@ -5,7 +5,7 @@ import { LiquidText } from '@/components/LiquidText'
 import { allItems } from '@/lib/curriculum'
 import { enrollmentCounts, listCurricula } from '@/lib/curriculum-data'
 import { STARTER_CURRICULA } from '@/lib/curricula-seed'
-import { createCurriculum, installStarter } from './actions'
+import { installStarter } from './actions'
 
 export const metadata: Metadata = { title: 'Curricula' }
 
@@ -19,7 +19,7 @@ export default async function CurriculaAdmin() {
         <div className="wrap">
           <span className="eyebrow">Admin</span>
           <h1 className="big h1"><LiquidText text="Curricula." /></h1>
-          <p className="lead" style={{ maxWidth: '60ch' }}>Guided paths clients walk from start to finish: lessons, a checklist of what to get and do, flashcards and quizzes. Edit anything here; clients see published paths under Paths in their portal.</p>
+          <p className="lead" style={{ maxWidth: '60ch' }}>Guided paths clients walk from start to finish. Tap a path to read it. To change anything, ask the assistant.</p>
         </div>
       </section>
       <div className="wrap page">
@@ -55,10 +55,8 @@ export default async function CurriculaAdmin() {
 
         <section className="panel" style={{ marginTop: 20, maxWidth: 640 }}>
           <h2>New path</h2>
-          <p className="small muted">Starts as a draft. Clients only see it after you publish it.</p>
-          <ActionForm action={createCurriculum} submit="Create path">
-            <label className="field">Title<input className="input" name="title" required maxLength={160} placeholder="Credit Restoration in 90 Days" /></label>
-          </ActionForm>
+          <p className="small muted">Describe it and the assistant writes the steps, lessons, checklists, flashcards and quizzes. It starts as a draft so you can look it over first.</p>
+          <Link className="btn btn-money" href={`/admin/assistant?q=${encodeURIComponent('Create a new path about ')}`}>🤖 Create a path with the assistant</Link>
         </section>
       </div>
     </>

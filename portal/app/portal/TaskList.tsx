@@ -10,7 +10,7 @@ import type { Task } from '@/lib/types'
 const MAX_BYTES = 15 * 1024 * 1024
 const ACCEPT = 'application/pdf,image/jpeg,image/png,image/heic,image/webp'
 
-export function TaskList({ clientId, tasks, calendlyUrl }: { clientId: string; tasks: Task[]; calendlyUrl: string }) {
+export function TaskList({ clientId, tasks, calendlyUrl, readOnly = false }: { clientId: string; tasks: Task[]; calendlyUrl: string; readOnly?: boolean }) {
   const [local, setLocal] = useState<Record<string, Task['status']>>({})
   if (!tasks.length) {
     return <p className="empty">🎉 You are all caught up. We will add your next steps here.</p>
@@ -20,14 +20,14 @@ export function TaskList({ clientId, tasks, calendlyUrl }: { clientId: string; t
     <ul className="tasks">
       <AnimatePresence initial={false}>
         {sorted.map((t, n) => (
-          <TaskItem key={t.id} n={n} clientId={clientId} task={{ ...t, status: local[t.id] ?? t.status }} calendlyUrl={calendlyUrl} onLocal={(s) => setLocal((p) => ({ ...p, [t.id]: s }))} />
+          <TaskItem key={t.id} n={n} clientId={clientId} task={{ ...t, status: local[t.id] ?? t.status }} calendlyUrl={calendlyUrl} readOnly={readOnly} onLocal={(s) => setLocal((p) => ({ ...p, [t.id]: s }))} />
         ))}
       </AnimatePresence>
     </ul>
   )
 }
 
-function TaskItem({ task, clientId, calendlyUrl, onLocal, n }: { task: Task; clientId: string; calendlyUrl: string; onLocal: (s: Task['status']) => void; n: number }) {
+function TaskItem({ task, clientId, calendlyUrl, onLocal, n, readOnly }: { task: Task; clientId: string; calendlyUrl: string; onLocal: (s: Task['status']) => void; n: number; readOnly: boolean }) {
   const router = useRouter()
   const fileRef = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
@@ -39,6 +39,7 @@ function TaskItem({ task, clientId, calendlyUrl, onLocal, n }: { task: Task; cli
   const link = task.link_url || (/strategy call/i.test(task.title) ? calendlyUrl : '')
 
   async function submit(files: FileList | null) {
+    if (readOnly) { setMsg({ ok: false, text: 'Client view is read-only. Nothing was sent.' }); return }
     setBusy(true)
     setMsg(null)
     try {

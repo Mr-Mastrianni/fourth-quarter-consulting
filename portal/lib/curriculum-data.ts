@@ -3,6 +3,7 @@ import { isDemo } from './config'
 import type { Curriculum, CurriculumItem, CurriculumStep, Enrollment } from './curriculum'
 import { seedAsCurriculum, STARTER_CURRICULA } from './curricula-seed'
 import { DEMO_ME } from './demo'
+import { isSampleClient } from './preview'
 import { createClient } from './supabase/server'
 
 const DEMO_CURRICULA: Curriculum[] = STARTER_CURRICULA.map((s) => seedAsCurriculum(s))
@@ -82,6 +83,7 @@ export async function getClientPaths(clientId: string): Promise<ClientPaths> {
   if (isDemo) {
     return { enrollments: DEMO_ENROLLMENTS.filter((e) => e.client_id === clientId), done: new Set(DEMO_DONE[clientId] ?? []) }
   }
+  if (isSampleClient(clientId)) return { enrollments: [], done: new Set() }
   const supabase = await createClient()
   const [e, p] = await Promise.all([
     supabase.from('curriculum_enrollments').select('*').eq('client_id', clientId).order('enrolled_at'),

@@ -1,6 +1,7 @@
 import 'server-only'
 import { DOCS_BUCKET, isDemo } from './config'
 import { DEMO_ACTIVITIES, DEMO_CLIENTS, DEMO_DOCUMENTS, DEMO_LEARNING, DEMO_TASKS } from './demo'
+import { isSampleClient } from './preview'
 import { createClient } from './supabase/server'
 import type { Activity, Client, DocumentRow, LearningProgress, Task } from './types'
 
@@ -25,12 +26,13 @@ export async function getPortalData(client: Client): Promise<PortalData> {
       learning: DEMO_LEARNING[client.id] ?? [],
     }
   }
+  if (isSampleClient(client.id)) return { tasks: [], activities: [], documents: [], learning: [] }
   const supabase = await createClient()
   const [tasks, activities, documents, learning] = await Promise.all([
     supabase.from('tasks').select('*').eq('client_id', client.id).order('due_date', { ascending: true, nullsFirst: false }),
     supabase.from('activities').select('*').eq('client_id', client.id).eq('visible_to_client', true).order('created_at', { ascending: false }).limit(50),
     supabase.from('documents').select('*').eq('client_id', client.id).order('created_at', { ascending: false }),
-    supabase.from('learning_progress').select('*'),
+    client.user_id ? supabase.from('learning_progress').select('*').eq('user_id', client.user_id) : Promise.resolve({ data: [] }),
   ])
   return {
     tasks: (tasks.data ?? []) as Task[],
@@ -40,10 +42,12 @@ export async function getPortalData(client: Client): Promise<PortalData> {
   }
 }
 
-export async function getLearning(): Promise<LearningProgress[]> {
+/** Learning progress for one client (empty for clients who have not signed in, and for the sample client). */
+export async function getLearning(client: Pick<Client, 'user_id'> | null): Promise<LearningProgress[]> {
   if (isDemo) return DEMO_LEARNING['demo-jordan'] ?? []
+  if (!client?.user_id) return []
   const supabase = await createClient()
-  const { data } = await supabase.from('learning_progress').select('*')
+  const { data } = await supabase.from('learning_progress').select('*').eq('user_id', client.user_id)
   return (data ?? []) as LearningProgress[]
 }
 

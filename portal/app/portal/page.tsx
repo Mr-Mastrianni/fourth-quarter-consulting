@@ -15,7 +15,7 @@ import { TaskList } from './TaskList'
 export const metadata: Metadata = { title: 'My plan' }
 
 export default async function PortalHome() {
-  const { client } = await requireClient()
+  const { client, preview } = await requireClient()
   const [{ tasks, activities, documents, learning }, curricula, paths] = await Promise.all([getPortalData(client), listCurricula({ publishedOnly: true }), getClientPaths(client.id)])
   const myPaths = curricula.filter((c) => paths.enrollments.some((e) => e.curriculum_id === c.id))
   const stage = STAGES[client.stage]
@@ -66,7 +66,7 @@ export default async function PortalHome() {
               <h2>Needed from you</h2>
               {overdue > 0 && <span className="pill red">{overdue} overdue</span>}
             </div>
-            <TaskList clientId={client.id} tasks={mine} calendlyUrl={CALENDLY_URL} />
+            <TaskList clientId={client.id} tasks={mine} calendlyUrl={CALENDLY_URL} readOnly={preview} />
           </section>
 
           <div className="grid" style={{ alignContent: 'start' }}>

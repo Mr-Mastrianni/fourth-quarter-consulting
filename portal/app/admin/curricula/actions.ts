@@ -321,3 +321,26 @@ export async function unassignPath(_: ActionState, f: FormData): Promise<ActionS
   revalidatePath(`/admin/clients/${p.data.client_id}`)
   return refresh(p.data.curriculum_id, 'Path removed. Their checked items are kept if you assign it again.')
 }
+
+// ---------- Simple view: one-tap publish and delete ----------
+
+export async function setPublished(_: ActionState, f: FormData): Promise<ActionState> {
+  const { supabase } = await ctx()
+  const p = z.object({ id, published: z.enum(['true', 'false']) }).safeParse({ id: field(f, 'id'), published: field(f, 'published') })
+  if (!p.success) return fail('Path not found.')
+  if (isDemo) return DEMO
+  const { error } = await supabase.from('curricula').update({ published: p.data.published === 'true' }).eq('id', p.data.id)
+  if (error) return fail('Could not save.')
+  return refresh(p.data.id, p.data.published === 'true' ? 'Published. Clients can see it now.' : 'Unpublished. Clients no longer see it.')
+}
+
+export async function deletePath(_: ActionState, f: FormData): Promise<ActionState> {
+  const { supabase } = await ctx()
+  const p = id.safeParse(field(f, 'id'))
+  if (!p.success) return fail('Path not found.')
+  if (isDemo) return DEMO
+  const { error } = await supabase.from('curricula').delete().eq('id', p.data)
+  if (error) return fail('Could not delete the path.')
+  refresh()
+  redirect('/admin/curricula')
+}

@@ -42,7 +42,7 @@ export default async function ClientDetail({ params }: { params: Promise<{ id: s
                 <a href={`mailto:${c.email}`}>{c.email}</a>{c.phone && <> · <a href={`tel:${c.phone}`}>{c.phone}</a></>}
                 {c.business_name && <> · {c.business_name}</>}
               </p>
-              <p className="small" style={{ margin: '6px 0 0', color: '#9fb2d0' }}>Client since {fmtDate(c.created_at)} · {c.user_id ? 'Portal active' : 'Has not signed in yet'}</p>
+              <p className="small" style={{ margin: '6px 0 0', color: '#9fb2d0' }}>Client since {fmtDate(c.created_at)} · {c.user_id ? 'Portal active' : 'Has not signed in yet'} · <a href={`/admin/preview?as=${c.id}`} style={{ color: '#9fd0ff' }}>👀 See their portal</a></p>
             </div>
             <span className={`pill ${c.status === 'active' ? 'green' : 'gold'}`}>{c.status}</span>
           </div>

@@ -15,6 +15,7 @@ export async function saveProgress(input: { moduleId: string; knownCards?: numbe
   if (isDemo) return { ok: true, demo: true }
   const viewer = await getViewer()
   if (!viewer) return { ok: false }
+  if (viewer.role === 'admin') return { ok: true, demo: true } // Client view is read-only
   const supabase = await createClient()
   const { data: row } = await supabase.from('learning_progress').select('*').eq('user_id', viewer.userId).eq('module_id', mod.id).maybeSingle()
 

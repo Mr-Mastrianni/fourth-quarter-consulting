@@ -41,7 +41,7 @@
 
 /* Admin editor */
 .ed-section { margin-bottom: 18px }
-.ed-section-title { font: 13px/1.2 var(--body); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); margin: 6px 0 8px }
+.ed-section-title { padding: 0 4px; font: 13px/1.2 var(--body); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); margin: 6px 0 8px }
 .ed-step { border: 2px solid #e1e8f3; border-radius: 14px; margin-bottom: 8px; background: #fff }
 .ed-step[open] { border-color: #c7dbfb; box-shadow: 0 10px 30px rgba(11, 35, 80, .06) }
 .ed-step > summary { list-style: none; display: flex; gap: 12px; align-items: center; padding: 12px 14px; cursor: pointer }
@@ -61,3 +61,8 @@ textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, mono
   .cl-item { break-inside: avoid; border-width: 1px }
   .tube { display: none }
 }
+.path-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px }
+.btn.on-dark { color: #fff; border-color: rgba(255, 255, 255, .45); background: transparent }
+.outline-lesson { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 8px }
+.outline-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+.outline-more { margin-top: 12px }

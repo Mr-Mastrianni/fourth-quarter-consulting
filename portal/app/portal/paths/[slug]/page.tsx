@@ -16,12 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function PathPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const { client } = await requireViewerAndClient(`/portal/paths/${slug}`)
+  const { client, preview } = await requireViewerAndClient(`/portal/paths/${slug}`)
   const c = await getCurriculum({ slug })
   if (!c) notFound()
   const [paths, learning] = await Promise.all([
-    client ? getClientPaths(client.id) : Promise.resolve({ enrollments: [], done: new Set<string>() }),
-    client ? getLearning() : Promise.resolve([]),
+    getClientPaths(client.id),
+    getLearning(client),
   ])
   const enrolled = paths.enrollments.some((e) => e.curriculum_id === c.id)
   const p = pathProgress(c, paths.done)
@@ -48,10 +48,10 @@ export default async function PathPage({ params }: { params: Promise<{ slug: str
                 </p>
               )}
             </>
-          ) : client && c.self_enroll && c.published ? (
+          ) : !preview && c.self_enroll && c.published ? (
             <div className="no-print" style={{ marginTop: 18 }}><StartPath curriculumId={c.id} /></div>
           ) : (
-            <p className="small" style={{ marginTop: 14, color: '#b8c8e2' }}>{client ? 'Ask your consultant to add you to this path.' : 'Admin preview: checklists are read-only here.'}</p>
+            <p className="small" style={{ marginTop: 14, color: '#b8c8e2' }}>{preview ? 'Client view: this client has not started this path. Checklists are read-only here.' : 'Ask your consultant to add you to this path.'}</p>
           )}
         </div>
       </section>
@@ -102,7 +102,7 @@ export default async function PathPage({ params }: { params: Promise<{ slug: str
           {c.steps.map((s, n) => (
             <div key={s.id} className="master-step">
               <h3><Link href={`/portal/paths/${c.slug}/${s.id}`}>{n + 1}. {s.title}</Link></h3>
-              {s.items.length ? <Checklist items={s.items} initialDone={doneIds} canCheck={enrolled} groupByKind={false} compact /> : <p className="small muted">No checklist for this step.</p>}
+              {s.items.length ? <Checklist items={s.items} initialDone={doneIds} canCheck={enrolled && !preview} groupByKind={false} compact /> : <p className="small muted">No checklist for this step.</p>}
             </div>
           ))}
         </section>

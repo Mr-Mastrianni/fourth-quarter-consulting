@@ -16,13 +16,13 @@ export async function generateMetadata({ params }: { params: Promise<{ stepId: s
 
 export default async function StepPage({ params }: { params: Promise<{ slug: string; stepId: string }> }) {
   const { slug, stepId } = await params
-  const { client } = await requireViewerAndClient(`/portal/paths/${slug}/${stepId}`)
+  const { client, preview } = await requireViewerAndClient(`/portal/paths/${slug}/${stepId}`)
   const found = await getStep(stepId)
   if (!found || found.curriculum.slug !== slug) notFound()
   const { curriculum: c, step: s, index } = found
   const [paths, learning] = await Promise.all([
-    client ? getClientPaths(client.id) : Promise.resolve({ enrollments: [], done: new Set<string>() }),
-    client ? getLearning() : Promise.resolve([]),
+    getClientPaths(client.id),
+    getLearning(client),
   ])
   const enrolled = paths.enrollments.some((e) => e.curriculum_id === c.id)
   const prev = c.steps[index - 1], next = c.steps[index + 1]
@@ -42,7 +42,7 @@ export default async function StepPage({ params }: { params: Promise<{ slug: str
       </section>
 
       <div className="wrap page">
-        {!enrolled && client && c.self_enroll && c.published && (
+        {!enrolled && !preview && c.self_enroll && c.published && (
           <div className="note-card" style={{ marginBottom: 20 }}>
             <strong>Start this path to tick off your checklist and save your progress.</strong>
             <StartPath curriculumId={c.id} />
@@ -67,7 +67,7 @@ export default async function StepPage({ params }: { params: Promise<{ slug: str
               <h2>Your checklist</h2>
               {s.items.length > 0 && <span className={`pill ${got === s.items.length ? 'green' : ''}`}>{got}/{s.items.length}</span>}
             </div>
-            {s.items.length ? <Checklist items={s.items} initialDone={[...paths.done]} canCheck={enrolled} /> : <p className="empty">Nothing to tick off in this step. Read the lesson and take the quiz.</p>}
+            {s.items.length ? <Checklist items={s.items} initialDone={[...paths.done]} canCheck={enrolled && !preview} /> : <p className="empty">Nothing to tick off in this step. Read the lesson and take the quiz.</p>}
           </section>
         </div>
 

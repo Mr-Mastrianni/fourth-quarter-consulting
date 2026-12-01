@@ -43,6 +43,16 @@ With no Supabase variables set, the app runs in **demo mode** with sample data a
    update public.profiles set role = 'admin' where email = 'you@example.com';
    ```
 
+## Admin assistant
+
+`/admin/assistant` is a chat that makes changes for you: curricula (steps, lessons, checklists, flashcards, quizzes), client plans and stages, settings, and the public website. Most changes apply right away with an Undo button. Deletes and website edits wait for you to tap Approve. Every change is logged in `agent_changes`.
+
+Setup: run `supabase/migrations/0004_assistant.sql`, keep `OPENROUTER_API_KEY` set, and for website edits add `GITHUB_TOKEN` (fine-grained, Contents read and write on this repo). Website edits are committed to `SITE_BRANCH` (default `portal-app`).
+
+## Client view
+
+Admins who tap **Client view** see the portal read-only, as a sample new client or as any real client (pick from the yellow bar). Nothing is saved while previewing.
+
 ## Develop
 
 ```bash

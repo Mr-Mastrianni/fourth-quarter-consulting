@@ -9,9 +9,9 @@ import { StartPath } from './Checklist'
 export const metadata: Metadata = { title: 'Paths' }
 
 export default async function PathsPage() {
-  const { viewer, client } = await requireViewerAndClient('/portal/paths')
-  const all = await listCurricula({ publishedOnly: viewer.role !== 'admin' })
-  const paths = client ? await getClientPaths(client.id) : { enrollments: [], done: new Set<string>() }
+  const { client, preview } = await requireViewerAndClient('/portal/paths')
+  const all = await listCurricula({ publishedOnly: true })
+  const paths = await getClientPaths(client.id)
   const mine = all.filter((c) => paths.enrollments.some((e) => e.curriculum_id === c.id))
   const others = all.filter((c) => !mine.includes(c))
 
@@ -54,10 +54,10 @@ export default async function PathsPage() {
               {c.tagline && <p className="muted">{c.tagline}</p>}
               <p className="small muted">{c.steps.length} steps · {c.steps.reduce((n, s) => n + s.items.length, 0)} checklist items · about {Math.round(c.steps.reduce((n, s) => n + s.minutes, 0) / 5) * 5} minutes of lessons</p>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-                {client && c.self_enroll && c.published && <StartPath curriculumId={c.id} />}
+                {!preview && c.self_enroll && c.published && <StartPath curriculumId={c.id} />}
                 <Link className="btn btn-ghost btn-sm" href={`/portal/paths/${c.slug}`}>See every step</Link>
               </div>
-              {client && !c.self_enroll && <p className="small muted" style={{ margin: '10px 0 0' }}>Your consultant adds you to this path.</p>}
+              {!c.self_enroll && <p className="small muted" style={{ margin: '10px 0 0' }}>Your consultant adds you to this path.</p>}
             </section>
           ))}
         </div>

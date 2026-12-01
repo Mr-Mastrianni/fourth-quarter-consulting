@@ -92,7 +92,7 @@ h1, h2, h3 { margin: 0 }
 .topbar nav a:hover, .topbar nav a[aria-current='page'] { background: rgba(143, 185, 240, .16); color: #fff }
 .demo-bar { background: var(--gold); color: var(--navy); text-align: center; font-weight: 700; font-size: 14px; padding: 7px 12px }
 main { position: relative; z-index: 1 }
-.page { padding: 36px 0 80px }
+.page { padding-top: 36px; padding-bottom: 80px }
 
 /* ---------- Cards and panels ---------- */
 .grid { display: grid; gap: 20px }

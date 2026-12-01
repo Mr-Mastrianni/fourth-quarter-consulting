@@ -15,8 +15,8 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
   const { id } = await params
   const mod = moduleById(id)
   if (!mod) notFound()
-  await requireClient()
-  const progress = (await getLearning()).find((p) => p.module_id === mod.id) ?? null
+  const { client } = await requireClient()
+  const progress = (await getLearning(client)).find((p) => p.module_id === mod.id) ?? null
   const nextMod = MODULES[MODULES.findIndex((m) => m.id === mod.id) + 1]
   return (
     <>

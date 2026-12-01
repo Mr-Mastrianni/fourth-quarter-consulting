@@ -1,3 +1,4 @@
+import { PreviewBar } from '@/components/PreviewBar'
 import { TopBar } from '@/components/TopBar'
 import './portal.css'
 import './study.css'
@@ -9,6 +10,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
   return (
     <>
       <TopBar links={[{ href: '/portal', label: 'My plan' }, { href: '/portal/paths', label: 'Paths' }, { href: '/portal/learn', label: 'Learn' }]} />
+      <PreviewBar />
       <main>{children}</main>
     </>
   )
