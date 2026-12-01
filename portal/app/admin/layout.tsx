@@ -2,6 +2,7 @@ import { TopBar } from '@/components/TopBar'
 import { requireAdmin } from '@/lib/auth'
 import { AdminNav } from './_components/AdminNav'
 import '../portal/portal.css'
+import '../portal/paths.css'
 import './admin.css'
 
 export const dynamic = 'force-dynamic'

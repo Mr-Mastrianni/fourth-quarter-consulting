@@ -5,6 +5,8 @@ import { Roadmap } from '@/components/Roadmap'
 import { fmtDue, Timeline } from '@/components/Timeline'
 import { requireClient } from '@/lib/auth'
 import { CALENDLY_URL, SITE_URL } from '@/lib/config'
+import { pathProgress } from '@/lib/curriculum'
+import { getClientPaths, listCurricula } from '@/lib/curriculum-data'
 import { getPortalData, isOverdue } from '@/lib/data'
 import { MODULES, PASS_SCORE } from '@/lib/learning'
 import { LAST_STAGE, STAGES } from '@/lib/stages'
@@ -14,7 +16,8 @@ export const metadata: Metadata = { title: 'My plan' }
 
 export default async function PortalHome() {
   const { client } = await requireClient()
-  const { tasks, activities, documents, learning } = await getPortalData(client)
+  const [{ tasks, activities, documents, learning }, curricula, paths] = await Promise.all([getPortalData(client), listCurricula({ publishedOnly: true }), getClientPaths(client.id)])
+  const myPaths = curricula.filter((c) => paths.enrollments.some((e) => e.curriculum_id === c.id))
   const stage = STAGES[client.stage]
   const first = client.full_name.split(' ')[0]
   const mine = tasks.filter((t) => t.owner === 'client' && t.status !== 'done')
@@ -84,6 +87,26 @@ export default async function PortalHome() {
                 </ul>
               ) : <p className="muted" style={{ margin: 0 }}>Nothing open on our side right now. Your next move is on the left.</p>}
             </section>
+
+            {myPaths.map((c) => {
+              const p = pathProgress(c, paths.done)
+              return (
+                <section key={c.id} className="panel learn-cta">
+                  <span className="eyebrow">Your path · {p.pct}% done</span>
+                  <h2 style={{ marginBottom: 8 }}>{c.title}</h2>
+                  <div className="tube light money" style={{ marginBottom: 12 }}><span style={{ ['--p' as string]: `${Math.max(3, p.pct)}%` }} /></div>
+                  {p.next ? <p className="muted" style={{ marginTop: 0 }}>Next: <strong>{p.next.item.label}</strong></p> : <p className="muted" style={{ marginTop: 0 }}>Every checklist item is done. Nice work.</p>}
+                  <Link className="btn btn-money btn-sm" href={p.next ? `/portal/paths/${c.slug}/${p.next.step.id}` : `/portal/paths/${c.slug}`}>{p.next ? 'Continue' : 'Review the path'}</Link>
+                </section>
+              )
+            })}
+            {!myPaths.length && curricula.length > 0 && (
+              <section className="panel">
+                <h2>Guided paths</h2>
+                <p className="muted">Step-by-step plans with a checklist for everything you need, from beginning to end.</p>
+                <Link className="btn btn-ghost btn-sm" href="/portal/paths">See the paths</Link>
+              </section>
+            )}
 
             {suggested && (
               <section className="panel learn-cta">

@@ -7,6 +7,7 @@ const LINKS = [
   { href: '/admin', label: 'Today', icon: '⚡' },
   { href: '/admin/leads', label: 'Leads', icon: '🎯' },
   { href: '/admin/clients', label: 'Clients', icon: '🏈' },
+  { href: '/admin/curricula', label: 'Curricula', icon: '📚' },
   { href: '/admin/campaigns', label: 'Campaigns', icon: '📣' },
   { href: '/admin/marketing', label: 'Marketing', icon: '✨' },
   { href: '/admin/insights', label: 'Insights', icon: '📈' },

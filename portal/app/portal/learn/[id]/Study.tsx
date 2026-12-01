@@ -9,15 +9,29 @@ import { saveProgress } from '../actions'
 
 type Tab = 'lesson' | 'cards' | 'quiz'
 
-export function Study({ mod, initial, nextId, nextTitle }: { mod: Module; initial: LearningProgress | null; nextId: string | null; nextTitle: string | null }) {
-  const [tab, setTab] = useState<Tab>(initial?.known_cards.length ? 'quiz' : 'lesson')
+export function Study({ mod, initial, nextId, nextTitle, practiceOnly = false, nextHref, nextLabel }: {
+  mod: Module
+  initial: LearningProgress | null
+  nextId: string | null
+  nextTitle: string | null
+  /** Hide the lesson tab, for pages that show the lesson themselves (path steps). */
+  practiceOnly?: boolean
+  /** Where "next" goes after passing, when it is not another learning-center module. */
+  nextHref?: string
+  nextLabel?: string
+}) {
+  const hasCards = mod.cards.length > 0, hasQuiz = mod.quiz.length > 0
+  const [tab, setTab] = useState<Tab>(() => {
+    if (practiceOnly) return hasCards && !(initial?.known_cards.length && hasQuiz) ? 'cards' : 'quiz'
+    return initial?.known_cards.length && hasQuiz ? 'quiz' : 'lesson'
+  })
   const [known, setKnown] = useState<number[]>(initial?.known_cards ?? [])
   const [best, setBest] = useState<number | null>(initial?.quiz_best ?? null)
-  const tabs: { id: Tab; label: string; sub: string }[] = [
+  const tabs = [
     { id: 'lesson', label: 'Lesson', sub: `${mod.lesson.length} key ideas` },
     { id: 'cards', label: 'Flashcards', sub: `${known.length}/${mod.cards.length} known` },
     { id: 'quiz', label: 'Quiz', sub: best !== null ? `Best ${best}%` : `${mod.quiz.length} questions` },
-  ]
+  ].filter((t) => (t.id === 'lesson' ? !practiceOnly : t.id === 'cards' ? hasCards : hasQuiz)) as { id: Tab; label: string; sub: string }[]
   return (
     <div className="study">
       <div className="tabs" role="tablist">
@@ -31,9 +45,9 @@ export function Study({ mod, initial, nextId, nextTitle }: { mod: Module; initia
       </div>
       <AnimatePresence mode="wait">
         <motion.div key={tab} initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -24, filter: 'blur(8px)' }} transition={{ duration: 0.35 }}>
-          {tab === 'lesson' && <Lesson mod={mod} onDone={() => setTab('cards')} />}
-          {tab === 'cards' && <Cards mod={mod} known={known} setKnown={setKnown} onDone={() => setTab('quiz')} />}
-          {tab === 'quiz' && <Quiz mod={mod} best={best} setBest={setBest} nextId={nextId} nextTitle={nextTitle} />}
+          {tab === 'lesson' && <Lesson mod={mod} onDone={() => setTab(hasCards ? 'cards' : 'quiz')} />}
+          {tab === 'cards' && hasCards && <Cards mod={mod} known={known} setKnown={setKnown} onDone={hasQuiz ? () => setTab('quiz') : null} />}
+          {tab === 'quiz' && hasQuiz && <Quiz mod={mod} best={best} setBest={setBest} nextId={nextId} nextTitle={nextTitle} nextHref={nextHref} nextLabel={nextLabel} />}
         </motion.div>
       </AnimatePresence>
     </div>
@@ -57,7 +71,7 @@ function Lesson({ mod, onDone }: { mod: Module; onDone: () => void }) {
   )
 }
 
-function Cards({ mod, known, setKnown, onDone }: { mod: Module; known: number[]; setKnown: (k: number[]) => void; onDone: () => void }) {
+function Cards({ mod, known, setKnown, onDone }: { mod: Module; known: number[]; setKnown: (k: number[]) => void; onDone: (() => void) | null }) {
   const [i, setI] = useState(() => { const first = mod.cards.findIndex((_, n) => !known.includes(n)); return first === -1 ? 0 : first })
   const [flipped, setFlipped] = useState(false)
   const [dir, setDir] = useState(1)
@@ -116,15 +130,15 @@ function Cards({ mod, known, setKnown, onDone }: { mod: Module; known: number[];
       </div>
       {allKnown && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="note-card" style={{ marginTop: 18 }}>
-          <strong>You know every card. Time for the quiz.</strong>
-          <button className="btn btn-book btn-sm" style={{ justifySelf: 'start' }} onClick={onDone}>Take the quiz →</button>
+          <strong>{onDone ? 'You know every card. Time for the quiz.' : 'You know every card.'}</strong>
+          {onDone && <button className="btn btn-book btn-sm" style={{ justifySelf: 'start' }} onClick={onDone}>Take the quiz →</button>}
         </motion.div>
       )}
     </section>
   )
 }
 
-function Quiz({ mod, best, setBest, nextId, nextTitle }: { mod: Module; best: number | null; setBest: (n: number) => void; nextId: string | null; nextTitle: string | null }) {
+function Quiz({ mod, best, setBest, nextId, nextTitle, nextHref, nextLabel }: { mod: Module; best: number | null; setBest: (n: number) => void; nextId: string | null; nextTitle: string | null; nextHref?: string; nextLabel?: string }) {
   const [answers, setAnswers] = useState<number[]>([])
   const [picked, setPicked] = useState<number | null>(null)
   const [saving, start] = useTransition()
@@ -154,11 +168,12 @@ function Quiz({ mod, best, setBest, nextId, nextTitle }: { mod: Module; best: nu
         {pass && <Bills />}
         <ScoreBlob score={score} pass={pass} />
         <h2 className={`big h2 ${pass ? 'money' : 'liquid'}`}>{pass ? 'Lesson Passed!' : 'Almost There.'}</h2>
-        <p className="lead">{pass ? 'Nice work. This lesson now counts toward your progress.' : `You need ${PASS_SCORE}% to pass. Review the cards and try again.`}</p>
+        <p className="lead">{pass ? 'Nice work. This now counts toward your progress.' : `You need ${PASS_SCORE}% to pass. Review the cards and try again.`}</p>
         <div className="cta-row" style={{ justifyContent: 'center', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
           <button className="btn btn-ghost" onClick={retry}>Try again</button>
-          {pass && nextId && <Link className="btn btn-book" href={`/portal/learn/${nextId}`}>Next: {nextTitle} →</Link>}
-          <Link className="btn btn-ghost" href="/portal">Back to my plan</Link>
+          {pass && nextHref && <Link className="btn btn-book" href={nextHref}>{nextLabel ?? 'Next'} →</Link>}
+          {pass && !nextHref && nextId && <Link className="btn btn-book" href={`/portal/learn/${nextId}`}>Next: {nextTitle} →</Link>}
+          {!nextHref && <Link className="btn btn-ghost" href="/portal">Back to my plan</Link>}
         </div>
         {saving && <p className="small muted">Saving…</p>}
       </section>

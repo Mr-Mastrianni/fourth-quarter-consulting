@@ -5,11 +5,14 @@ import { ActionForm } from '@/components/ActionForm'
 import { LiquidText } from '@/components/LiquidText'
 import { Roadmap } from '@/components/Roadmap'
 import { fmtDate, fmtDue, Timeline } from '@/components/Timeline'
+import { pathProgress } from '@/lib/curriculum'
+import { getClientPaths, listCurricula } from '@/lib/curriculum-data'
 import { getClientDetail, isOverdue } from '@/lib/data'
 import { MODULES, PASS_SCORE } from '@/lib/learning'
 import { ACTIVITY_KINDS, GOALS, STAGES } from '@/lib/stages'
 import type { Task } from '@/lib/types'
 import { addTask, logWork, moveStage, sendReminder, setClientStatus, setTaskStatus } from '../../actions'
+import { assignPath, unassignPath } from '../../curricula/actions'
 
 export const metadata: Metadata = { title: 'Client' }
 
@@ -18,6 +21,9 @@ export default async function ClientDetail({ params }: { params: Promise<{ id: s
   const d = await getClientDetail(id)
   if (!d) notFound()
   const { client: c, tasks, activities, documents, learning } = d
+  const [curricula, paths] = await Promise.all([listCurricula(), getClientPaths(c.id)])
+  const enrolled = curricula.filter((x) => paths.enrollments.some((e) => e.curriculum_id === x.id))
+  const assignable = curricula.filter((x) => x.published && !enrolled.includes(x))
   const first = c.full_name.split(' ')[0]
   const open = tasks.filter((t) => t.status !== 'done')
   const review = open.filter((t) => t.status === 'submitted')
@@ -118,6 +124,37 @@ export default async function ClientDetail({ params }: { params: Promise<{ id: s
                 {hidden}
                 <select className="input" name="status" defaultValue={c.status} aria-label="Client status"><option value="active">Active</option><option value="paused">Paused</option><option value="completed">Completed</option></select>
               </ActionForm>
+            </section>
+
+            <section className="panel">
+              <h2>Paths</h2>
+              {enrolled.length ? (
+                <ul className="plain">
+                  {enrolled.map((x) => {
+                    const pr = pathProgress(x, paths.done)
+                    return (
+                      <li key={x.id} style={{ display: 'grid', gap: 6 }}>
+                        <span style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
+                          <Link href={`/admin/curricula/${x.id}`}><strong>{x.title}</strong></Link>
+                          <span className={`pill ${pr.pct === 100 ? 'green' : ''}`}>{pr.checked}/{pr.total}</span>
+                        </span>
+                        <div className="tube light money"><span style={{ ['--p' as string]: `${Math.max(3, pr.pct)}%` }} /></div>
+                        {pr.next && <span className="small muted">Next: {pr.next.item.label} <em>({pr.next.step.title})</em></span>}
+                        <ActionForm action={unassignPath} submit="Remove path" className="inline" confirm={`Remove ${x.title} from ${first}'s portal?`}>
+                          {hidden}<input type="hidden" name="curriculum_id" value={x.id} />
+                        </ActionForm>
+                      </li>
+                    )
+                  })}
+                </ul>
+              ) : <p className="muted" style={{ margin: '0 0 12px' }}>Not on a path yet.</p>}
+              {assignable.length > 0 && (
+                <ActionForm action={assignPath} submit="Assign path">
+                  {hidden}
+                  <select className="input" name="curriculum_id" aria-label="Path">{assignable.map((x) => <option key={x.id} value={x.id}>{x.title}</option>)}</select>
+                  <label className="check"><input type="checkbox" name="notify" defaultChecked /> Email {first} about it</label>
+                </ActionForm>
+              )}
             </section>
 
             <section className="panel">

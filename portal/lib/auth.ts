@@ -47,3 +47,17 @@ export async function requireClient(): Promise<{ viewer: Viewer; client: Client 
   }
   return { viewer, client: data as Client }
 }
+
+/**
+ * For pages both clients and admins open (like paths): the viewer and their client record.
+ * Admins without a client record get `client: null`, so they can preview without progress.
+ */
+export async function requireViewerAndClient(next = '/portal'): Promise<{ viewer: Viewer; client: Client | null }> {
+  const viewer = await getViewer()
+  if (!viewer) redirect(`/login?next=${encodeURIComponent(next)}`)
+  if (isDemo) return { viewer, client: DEMO_CLIENTS.find((c) => c.id === DEMO_ME)! }
+  const supabase = await createClient()
+  const { data } = await supabase.from('clients').select('*').eq('user_id', viewer.userId).maybeSingle()
+  if (!data && viewer.role !== 'admin') redirect('/start?missing=1')
+  return { viewer, client: (data as Client | null) ?? null }
+}
