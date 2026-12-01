@@ -44,7 +44,13 @@ hr { border: 0; border-top: 1px solid #e1e8f3; margin: 18px 0 }
 .admin-nav .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-top: 6px; padding-bottom: 6px }
 .admin-nav a { display: inline-flex; gap: 7px; align-items: center; white-space: nowrap; padding: 8px 14px; border-radius: 10px; color: #c9d7ee; text-decoration: none; font-weight: 700; font-size: 14px; position: relative; overflow: hidden; transition: color .2s }
 .admin-nav a::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #4a8ae6, #2563c9); transform: translateY(102%); transition: transform .35s cubic-bezier(.2, .8, .2, 1); z-index: -1; border-radius: 10px }
-.admin-nav a { isolation: isolate }
+.admin-nav a { isolation: isolate; flex: none }
+.admin-nav a > span { flex: none; line-height: 1 }
+.admin-nav .wrap::-webkit-scrollbar { display: none }
+@media (max-width: 640px) {
+  .admin-nav .wrap { gap: 2px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 40px }
+  .admin-nav a { padding: 8px 12px; scroll-snap-align: start }
+}
 .admin-nav a:hover { color: #fff }
 .admin-nav a[aria-current='page'] { color: #fff }
 .admin-nav a[aria-current='page']::before { transform: none }
