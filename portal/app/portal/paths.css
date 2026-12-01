@@ -1,0 +1,63 @@
+/* Guided paths: client checklist, step pages, and the admin curriculum editor. */
+
+.num, .steps-list .col-n, .ed-step .col-n { flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font: 15px/1 var(--display); color: #fff; background: var(--navy) }
+
+/* Checklist */
+.cl { display: grid; gap: 18px }
+.cl-head { font: 13px/1.2 var(--body); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px }
+.cl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+.cl-item { position: relative; border: 2px solid #e1e8f3; border-radius: 14px; padding: 12px 14px; display: grid; gap: 6px; transition: border-color .2s, background .2s }
+.cl-item.on { border-color: #bfe3ca; background: #f4fbf6 }
+.cl-item label { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; cursor: pointer }
+.cl-item input { position: absolute; opacity: 0; width: 1px; height: 1px }
+.cl-item input:disabled + .cl-box { opacity: .55 }
+.cl-item label:has(input:disabled) { cursor: default }
+.cl-box { width: 26px; height: 26px; border-radius: 8px; border: 2px solid #b9c7dc; display: grid; place-items: center; font-weight: 900; color: #fff; background: #fff; transition: background .2s, border-color .2s, transform .2s }
+.cl-item.on .cl-box { background: var(--green); border-color: var(--green) }
+.cl-item input:focus-visible + .cl-box { box-shadow: 0 0 0 4px rgba(63, 127, 217, .3) }
+@media (prefers-reduced-motion: no-preference) { .cl-item.on .cl-box { animation: pop .3s ease } }
+@keyframes pop { 50% { transform: scale(1.18) } }
+.cl-text { display: grid; gap: 4px }
+.cl-label { font-weight: 700; color: var(--navy) }
+.cl-item.on .cl-label { color: var(--green) }
+.cl-link { margin-left: 38px }
+
+.pill.kind-get { background: #eaf2ff; color: #1d4f99; border-color: #c7dbfb }
+.pill.kind-do { background: #fff6dc; color: #8a5a00; border-color: #f3dc9a }
+.pill.kind-learn { background: #e8f6ec; color: var(--green); border-color: #bfe3ca }
+
+.caution { margin-top: 18px; padding: 14px 18px; border-radius: 14px; background: #fff4ee; border: 2px solid #fbd0bb; color: var(--ink); display: grid; gap: 6px }
+.caution strong { color: var(--red) }
+
+/* Path overview */
+.steps-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px }
+.steps-list a { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 2px solid transparent; color: var(--ink); text-decoration: none }
+.steps-list a:hover { border-color: #d3deee; background: var(--wash) }
+.steps-list li.complete .col-n { background: var(--green) }
+.master-step { padding: 14px 0; border-top: 1px solid #eef2f8 }
+.master-step h3 { margin: 0 0 10px; font-size: 17px }
+.master-step h3 a { color: var(--navy) }
+.step-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 28px }
+
+/* Admin editor */
+.ed-section { margin-bottom: 18px }
+.ed-section-title { font: 13px/1.2 var(--body); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); margin: 6px 0 8px }
+.ed-step { border: 2px solid #e1e8f3; border-radius: 14px; margin-bottom: 8px; background: #fff }
+.ed-step[open] { border-color: #c7dbfb; box-shadow: 0 10px 30px rgba(11, 35, 80, .06) }
+.ed-step > summary { list-style: none; display: flex; gap: 12px; align-items: center; padding: 12px 14px; cursor: pointer }
+.ed-step > summary::-webkit-details-marker { display: none }
+.ed-step-title { display: grid; gap: 2px }
+.ed-step-body { padding: 4px 16px 18px; border-top: 1px solid #eef2f8 }
+.ed-h { font: 20px/1 var(--display); text-transform: uppercase; color: var(--navy); margin: 18px 0 10px }
+.ed-item { align-items: flex-start !important }
+.ed-pre { margin: 6px 0; padding: 10px; border-radius: 10px; background: var(--wash); font-size: 12px; white-space: pre-wrap }
+textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px }
+
+@media print {
+  .topbar, .demo-bar, .no-print, .step-nav { display: none !important }
+  .hero { background: none !important; color: #000 !important; padding: 0 0 12px !important }
+  .hero * { color: #000 !important }
+  .panel { box-shadow: none; border: 0; padding: 0 }
+  .cl-item { break-inside: avoid; border-width: 1px }
+  .tube { display: none }
+}

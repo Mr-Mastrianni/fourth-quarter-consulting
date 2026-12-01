@@ -8,7 +8,9 @@ so the marketing site at the repo root is never affected.
 - `/login`: passwordless sign-in (email code or link).
 - `/portal`: the client's stage, roadmap, steps needed from them, uploads, history and messages.
 - `/portal/learn`: lessons, flashcards and quizzes with saved progress.
-- `/admin`: every client by stage, plus each client's history, steps, reminders and documents.
+- `/portal/paths`: guided curricula. Each step has a lesson, a checklist of what to get and do, flashcards and a quiz; clients tick items off and admins see progress.
+- `/admin`: every client by stage, plus each client's history, steps, reminders, documents and paths.
+- `/admin/curricula`: create, edit, reorder, publish, duplicate and delete curricula, and install the starter path.
 
 With no Supabase variables set, the app runs in **demo mode** with sample data and saves nothing.
 
@@ -32,7 +34,8 @@ With no Supabase variables set, the app runs in **demo mode** with sample data a
    ```
 4. **Email sending.** In Authentication → SMTP Settings, turn on custom SMTP with Resend: host `smtp.resend.com`, port `465`, user `resend`, password = your Resend API key. Supabase's built-in email only sends a few messages an hour.
 5. **Vercel environment variables** (see `.env.example`): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`, `EMAIL_FROM`, and optionally `NEXT_PUBLIC_CALENDLY_URL`.
-6. **Make yourself admin.** Invite yourself under Authentication → Users, sign in once at `/login`, then run:
+6. **Curricula.** Run `supabase/migrations/0002_curricula.sql` the same way. Then open `/admin/curricula` and click **Install starter path**. The starter content lives in `lib/curricula-seed.ts`; once installed, edit it from the admin dashboard.
+7. **Make yourself admin.** Invite yourself under Authentication → Users, sign in once at `/login`, then run:
    ```sql
    update public.profiles set role = 'admin' where email = 'you@example.com';
    ```
