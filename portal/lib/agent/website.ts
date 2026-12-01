@@ -6,7 +6,7 @@ import 'server-only'
  * (automatically when the branch is the website project's production branch, or through SITE_DEPLOY_HOOK_URL).
  */
 const REPO = () => process.env.GITHUB_REPO?.trim() || 'Mr-Mastrianni/fourth-quarter-consulting'
-const BRANCH = () => process.env.SITE_BRANCH?.trim() || 'portal-app'
+const BRANCH = () => process.env.SITE_BRANCH?.trim() || 'main'
 const PATH = () => process.env.SITE_PATH?.trim() || 'index.html'
 
 export const websiteReady = () => !!process.env.GITHUB_TOKEN
