@@ -22,7 +22,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <span className="eyebrow">Client portal</span>
           <h1 className="big h2" style={{ marginBottom: 10 }}><LiquidText text="Welcome Back." /></h1>
           <p className="lead">Sign in with your password, or get a one-time code by email.</p>
-          <LoginForm next={safeNext(sp.next)} error={sp.error ? 'That sign-in link expired or was already used. Request a new code.' : undefined} />
+          <LoginForm next={safeNext(sp.next)} error={sp.error ? 'That sign-in link expired or was already used. Sign in with your password, or request a new link.' : undefined} />
           <p className="small" style={{ marginTop: 22, color: '#9fb2d0' }}>New here? <Link href="/start" style={{ color: '#fff', fontWeight: 700 }}>Start your onboarding</Link></p>
         </section>
       </main>

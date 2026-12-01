@@ -8,6 +8,16 @@ const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT
 export async function proxy(request: NextRequest) {
   if (!URL_ || !KEY) return NextResponse.next() // demo mode
 
+  // A sign-in link that landed on the wrong page (for example the home page) still finishes signing in.
+  const code = request.nextUrl.searchParams.get('code')
+  const tokenHash = request.nextUrl.searchParams.get('token_hash')
+  if ((code || tokenHash) && !request.nextUrl.pathname.startsWith('/auth/')) {
+    const to = request.nextUrl.clone()
+    to.pathname = '/auth/confirm'
+    if (!to.searchParams.get('next')) to.searchParams.set('next', '/portal')
+    return NextResponse.redirect(to)
+  }
+
   let response = NextResponse.next({ request })
   const supabase = createServerClient(URL_, KEY, {
     cookies: {

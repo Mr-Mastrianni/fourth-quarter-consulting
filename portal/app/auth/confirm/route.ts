@@ -16,6 +16,10 @@ export async function GET(req: NextRequest) {
   const type = url.searchParams.get('type') as EmailOtpType | null
   const code = url.searchParams.get('code')
 
+  // Links from createMailerClient carry the session after a # that the server never sees.
+  // Hand over to the login page, where LinkCatcher finishes signing in (the browser keeps the # part).
+  if (!tokenHash && !code) return NextResponse.redirect(new URL(`/login?next=${encodeURIComponent(next)}`, req.url))
+
   let ok = false
   if (tokenHash && type) ok = !(await supabase.auth.verifyOtp({ token_hash: tokenHash, type })).error
   else if (code) ok = !(await supabase.auth.exchangeCodeForSession(code)).error

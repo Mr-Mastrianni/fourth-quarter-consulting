@@ -1,3 +1,4 @@
+import { LinkCatcher } from '@/components/LinkCatcher'
 import type { Metadata, Viewport } from 'next'
 import { Anton, Inter } from 'next/font/google'
 import './globals.css'
@@ -15,7 +16,7 @@ export const viewport: Viewport = { themeColor: '#0b2350' }
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${anton.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <body><LinkCatcher />{children}</body>
     </html>
   )
 }

@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { isDemo, SITE_URL } from '@/lib/config'
 import { safeNext } from '@/lib/safe-next'
 import { landingFor } from '@/lib/landing'
+import { createMailerClient } from '@/lib/supabase/mailer'
 import { createClient } from '@/lib/supabase/server'
 
 export type LoginState = { step: 'email' | 'code'; email?: string; error?: string; info?: string }
@@ -17,7 +18,7 @@ export async function sendCode(_: LoginState, form: FormData): Promise<LoginStat
   const email = parsed.data
   if (isDemo) return { step: 'code', email, info: 'Demo mode: enter any 6 digits.' }
   const next = safeNext(form.get('next')?.toString())
-  const supabase = await createClient()
+  const supabase = createMailerClient()
   const { error } = await supabase.auth.signInWithOtp({
     email,
     options: { shouldCreateUser: false, emailRedirectTo: `${SITE_URL}/auth/confirm?next=${encodeURIComponent(next)}` },

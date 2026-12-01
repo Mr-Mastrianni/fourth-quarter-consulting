@@ -3,7 +3,7 @@
 import { CALENDLY_URL, isDemo, SITE_URL } from '@/lib/config'
 import { IntakeSchema, starterTasks } from '@/lib/intake'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { createClient } from '@/lib/supabase/server'
+import { createMailerClient } from '@/lib/supabase/mailer'
 
 export type OnboardResult = { ok: true; demo?: boolean } | { ok: false; error: string; field?: string }
 
@@ -64,7 +64,7 @@ export async function submitOnboarding(input: unknown, referral?: unknown): Prom
   }
 
   // Same answer whether or not the email was already on file, so the form never reveals who is a client.
-  const supabase = await createClient()
+  const supabase = createMailerClient()
   const { error } = await supabase.auth.signInWithOtp({
     email: d.email,
     options: { shouldCreateUser: true, emailRedirectTo: `${SITE_URL}/auth/confirm?next=/portal`, data: { full_name: d.full_name } },
