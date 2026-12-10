@@ -19,7 +19,7 @@ With no Supabase variables set, the app runs in **demo mode** with sample data a
 - Supabase row-level security: each client can only read their own data, and can only submit their own steps and upload into their own private folder. See `supabase/migrations/0001_portal.sql`.
 - The admin role can only be granted from the Supabase SQL editor.
 - Files live in a private bucket. Admins get links that expire in 5 minutes.
-- No SSNs, dates of birth or card numbers are collected.
+- No card numbers are collected. For credit disputes, the full SSN is encrypted on the server (AES-256-GCM, key in `PII_ENCRYPTION_KEY`) before it is saved; the database only holds the ciphertext and the last 4 digits, and the full number only appears inside printed letters.
 - The secret key (`SUPABASE_SECRET_KEY`) is only used on the server, for the public onboarding insert.
 
 ## Setup
@@ -48,6 +48,18 @@ With no Supabase variables set, the app runs in **demo mode** with sample data a
 `/admin/assistant` is a chat that makes changes for you: curricula (steps, lessons, checklists, flashcards, quizzes), client plans and stages, settings, and the public website. Most changes apply right away with an Undo button. Deletes and website edits wait for you to tap Approve. Every change is logged in `agent_changes`.
 
 Setup: run `supabase/migrations/0004_assistant.sql`, keep `OPENROUTER_API_KEY` set, and for website edits add `GITHUB_TOKEN` (fine-grained, Contents read and write on this repo). Website edits are committed to `SITE_BRANCH` (default `main`, which both Vercel projects publish from).
+
+## Credit disputes
+
+`/portal/disputes` (client) and `/admin/disputes`, `/admin/clients/<id>/disputes` (admin). Run `supabase/migrations/0005_disputes.sql` first.
+
+1. The client saves their legal name, date of birth, current and past addresses and SSN, and uploads their ID, Social Security card, proof of address and credit report (PDF).
+2. An admin clicks **Analyze**. The PDF's text is pulled out on the server, SSNs are replaced with tokens, and the AI (OpenRouter, zero-data-retention routing only) turns it into structured data.
+3. Fixed rules (`lib/disputes/rules.ts`) flag misspelled or unknown names, unknown or outdated addresses, wrong dates of birth, SSN variations, accounts reported differently across bureaus, lone late marks, late marks after closing, balances on sold accounts, double-counted debts, items past the 7-year limit, missing delinquency dates, recent inquiries and stale public records. AI suggestions are shown separately and labeled.
+4. An admin approves or rejects each finding. The client then confirms each approved item in their portal ("this is wrong" or "this is correct"). Only items with both go in a letter.
+5. **Draft letters** builds one letter per bureau from fixed templates (`lib/disputes/letters.ts`) that cite the FCRA. The admin edits and approves each letter, prints one PDF with the ID and proof of address attached, has the client sign, mails it, and marks it mailed. The 30-day answer clock and overdue list follow from that date.
+
+Environment: `PII_ENCRYPTION_KEY` (required to store SSNs), optionally `LETTER_SSN_MODE`, `LETTER_INCLUDE_SSN_CARD`, `OPENROUTER_REPORT_MODEL`. See `.env.example`.
 
 ## Client view
 

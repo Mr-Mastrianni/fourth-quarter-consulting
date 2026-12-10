@@ -9,6 +9,7 @@ const LINKS = [
   { href: '/admin/assistant', label: 'Assistant', icon: '🤖' },
   { href: '/admin/leads', label: 'Leads', icon: '🎯' },
   { href: '/admin/clients', label: 'Clients', icon: '🏈' },
+  { href: '/admin/disputes', label: 'Disputes', icon: '✉️' },
   { href: '/admin/curricula', label: 'Curricula', icon: '📚' },
   { href: '/admin/campaigns', label: 'Campaigns', icon: '📣' },
   { href: '/admin/marketing', label: 'Marketing', icon: '✨' },
