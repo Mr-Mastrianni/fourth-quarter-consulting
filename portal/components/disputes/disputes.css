@@ -1,0 +1,29 @@
+/* Credit disputes: shared by the client portal and the admin pages. */
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+.d-row3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px }
+@media (max-width: 640px) { .row2, .d-row3 { grid-template-columns: 1fr } }
+.hint { font-size: 13px; font-weight: 500; color: var(--muted) }
+.doc-slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px }
+.doc-slot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border-radius: 14px; border: 2px solid #e1e8f3 }
+.doc-slot.have { border-color: #bfe3ca; background: #f6fcf8 }
+.doc-slot strong { color: var(--navy) }
+.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px }
+.item { padding: 14px 16px; border-radius: 14px; border: 2px solid #e1e8f3; display: grid; gap: 8px }
+.item.ai { border-style: dashed }
+.item.ok { border-color: #bfe3ca; background: #f6fcf8 }
+.item.no { opacity: .7 }
+.item-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: space-between }
+.item-head strong { color: var(--navy) }
+.item dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: 14px }
+.item dt { color: var(--muted); font-weight: 700 }
+.item dd { margin: 0; overflow-wrap: anywhere }
+.item-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
+.caution { font-size: 13px; color: #8a5a00; background: #fff6dc; border: 1px solid #f3dc9a; border-radius: 10px; padding: 8px 10px }
+.letter-text { font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; min-height: 420px; white-space: pre-wrap }
+.bureau-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 10px }
+.bureau-head h3 { margin: 0; font: 20px/1.1 var(--display); text-transform: uppercase; color: var(--navy) }
+.pipeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 18px }
+.pipeline div { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); border-radius: 12px; padding: 10px 12px; color: #d6e0f0; font-size: 13px }
+.pipeline b { display: block; font: 26px/1 var(--display); color: #fff }
+@media (max-width: 760px) { .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.review-panel { border: 2px solid #f3dc9a; background: #fffcf1 }

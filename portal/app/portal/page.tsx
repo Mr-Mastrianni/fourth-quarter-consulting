@@ -140,7 +140,7 @@ export default async function PortalHome() {
                 {documents.map((d) => <li key={d.id}><span>📄 {d.name}</span><span className="small muted">{new Date(d.created_at).toLocaleDateString()}</span></li>)}
               </ul>
             ) : <p className="empty">Files you upload show up here. Only you and your consultant can see them.</p>}
-            <p className="small muted" style={{ marginTop: 14, marginBottom: 0 }}>🔒 Files are stored privately and encrypted. Please never upload your full Social Security card or card numbers.</p>
+            <p className="small muted" style={{ marginTop: 14, marginBottom: 0 }}>🔒 Files are stored privately and encrypted. Documents for credit disputes (ID, Social Security card, proof of address) go on your <a href="/portal/disputes">Disputes</a> page. Never upload credit card numbers.</p>
           </section>
         </div>
       </div>
