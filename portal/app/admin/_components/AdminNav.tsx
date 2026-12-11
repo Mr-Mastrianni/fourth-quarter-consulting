@@ -14,6 +14,7 @@ const LINKS = [
   { href: '/admin/campaigns', label: 'Campaigns', icon: '📣' },
   { href: '/admin/marketing', label: 'Marketing', icon: '✨' },
   { href: '/admin/insights', label: 'Insights', icon: '📈' },
+  { href: '/admin/game', label: 'Game', icon: '🎲' },
   { href: '/admin/settings', label: 'Settings', icon: '⚙️' },
 ]
 
